@@ -1,0 +1,4164 @@
+{
+  "source": "https://guatemala.tvsmotor.com/es/our-products",
+  "models": [
+    {
+      "name": "Apache RTR 310",
+      "cat": "motocicleta",
+      "cc": "312.12 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3174695.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3174695.png",
+        "/assets/catalog/tvs-20261130/3174706.png"
+      ],
+      "colors": [
+        {
+          "name": "Amarillo",
+          "hex": "#ffd000",
+          "img": "/assets/catalog/tvs-20261130/3174695.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3174695.png"
+          ]
+        },
+        {
+          "name": "Negro",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/3174706.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3174706.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "312.12 cc",
+        "Potencia": "33.54 HP",
+        "Peso en orden de marcha": "169 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de la llanta (trasera)",
+              "MT 4.0x17"
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "110/70-R17 sin cámara"
+            ],
+            [
+              "Líquido de Freno",
+              "DOT 4"
+            ],
+            [
+              "ABS",
+              "Doble canal"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 300 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "150/60-R17"
+            ],
+            [
+              "Tamaño de la llanta (delantera)",
+              "MT 3.0x17"
+            ],
+            [
+              "Freno Trasero",
+              "Disco de 240 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Brazo oscilante de aluminio fundido sólido directamente articulado, ajustable en precarga"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla USD de 41 mm de diámetro"
+            ],
+            [
+              "Marco",
+              "Híbrido con marcos en malla y fundición, chasis dividido"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "12V, Faro LED"
+            ],
+            [
+              "Conjunto de Instrumentos",
+              "TFT de 5 pulgadas"
+            ],
+            [
+              "Batería",
+              "12V, 8AH MF de plomo ácido"
+            ],
+            [
+              "Faro Trasero",
+              "LED 4W"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Relación potencia-peso",
+              "0.15 kW/kg"
+            ],
+            [
+              "Inyección de combustible",
+              "Sistema de inyección de combustible EFI de circuito cerrado"
+            ],
+            [
+              "Potencia máxima",
+              "Modo deportivo, pista y SuperMoto - 35.6 PS @@ 9700 rpm || Modo urbano y lluvia - 27.1 PS @@ 7500 rpm"
+            ],
+            [
+              "Velocidad máxima",
+              "150 km/h"
+            ],
+            [
+              "Aceleración 0-2 seg (velocidad en km/h)",
+              "45.6 km/h"
+            ],
+            [
+              "Sistema de enfriamiento",
+              "Refrigerado por líquido"
+            ],
+            [
+              "Compresión",
+              "12.17 ± 0.35 : 1"
+            ],
+            [
+              "Relación de diámetro a carrera",
+              "1.29"
+            ],
+            [
+              "Escape",
+              "Diseño de tubo y cuerpo único"
+            ],
+            [
+              "Tipo",
+              "Motor monocilíndrico, 4 tiempos, inyección de combustible, refrigerado por líquido, encendido por chispa"
+            ],
+            [
+              "Carrera",
+              "62.1 mm"
+            ],
+            [
+              "Control del acelerador",
+              "Control electrónico del acelerador (ETC)"
+            ],
+            [
+              "0-60km/h (tiempo en segundos)",
+              "2.81 s"
+            ],
+            [
+              "Torque máximo",
+              "Modo deportivo, pista y SuperMoto - 28.7 Nm @@ 6650 rpm || Modo urbano y lluvia - 27.3 Nm @@ 6600 rpm"
+            ],
+            [
+              "Diámetro",
+              "80 mm"
+            ],
+            [
+              "0-100km/h (tiempo en segundos)",
+              "7.19 s"
+            ],
+            [
+              "Embrague",
+              "Embrague húmedo multidisco - diseño de 7 discos, embrague antirrebote RT"
+            ],
+            [
+              "Filtro de aire",
+              "Papel seco"
+            ],
+            [
+              "Velocidad de ralentí",
+              "1600 ± 200 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "312.12 cc"
+            ],
+            [
+              "Potencia",
+              "33.54 HP"
+            ],
+            [
+              "Arranque",
+              "Arranque eléctrico"
+            ],
+            [
+              "Encendido",
+              "Sistema de encendido integrado de alta energía controlado dinámicamente"
+            ],
+            [
+              "Caja de cambios",
+              "6 velocidades"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "180 ± 5 mm (descargado)"
+            ],
+            [
+              "Altura del Asiento",
+              "800 ± 10 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1358 ± 12 mm"
+            ],
+            [
+              "máximo de carga útil",
+              "130 kg"
+            ],
+            [
+              "Ancho",
+              "831 ± 5 mm"
+            ],
+            [
+              "Largo",
+              "1991 ± 20 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "169 kg"
+            ],
+            [
+              "Alto",
+              "1154 ± 10 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "11 ± 0.5 L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RTR 200 4V FI",
+      "cat": "motocicleta",
+      "cc": "197.75 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3182535.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3182535.png",
+        "/assets/catalog/tvs-20261130/3182522.png"
+      ],
+      "colors": [
+        {
+          "name": "Azul mate",
+          "hex": "#174583",
+          "img": "/assets/catalog/tvs-20261130/3182535.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3182535.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "197.75 cc",
+        "Potencia": "20.52 HP",
+        "Peso en orden de marcha": "152 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Líquido de Freno",
+              "DOT 3 / DOT 4"
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "TVS 90/90-17 49P (sin cámara)"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 270 mm (Tipo Pétalo)"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "TVS Eurogrip 130/70 R17 M/C 62P Tubeless (Radial)"
+            ],
+            [
+              "Freno Trasero",
+              "Disco de 240 mm (Tipo Pétalo)"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Monotubo - Monochoque"
+            ],
+            [
+              "Marco",
+              "Cuadro Rígido Sincronizado de Doble Armazón Dividido"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquillas TelescópicasHorquillas telescópicas con Ajustador de Precarga"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Faro delantero LED AHO con luz de posición DRL"
+            ],
+            [
+              "Batería",
+              "12V, 8Ah VRLA"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Inyección de combustible",
+              "Inyección de combustible"
+            ],
+            [
+              "Potencia máxima",
+              "Modo deportivo: 20.8PS @ 9000rpm ,Modo urbano/lluvia: 17.3 PS a 7800 rpm"
+            ],
+            [
+              "Válvulas por cilindro",
+              "4 Válvulas"
+            ],
+            [
+              "Desplazamiento",
+              "197.75 cc"
+            ],
+            [
+              "Potencia",
+              "20.52 HP"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, refrigerado por aceite"
+            ],
+            [
+              "Arranque",
+              "Arranque eléctrico"
+            ],
+            [
+              "Torque máximo",
+              "Modo deportivo: 17.25 Nm a 7250 rpm , Modo urbano/lluvia: 16.51 Nm a 5750 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "180 mm"
+            ],
+            [
+              "Altura del Asiento",
+              "800 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1353 mm"
+            ],
+            [
+              "Ancho",
+              "790 mm"
+            ],
+            [
+              "Largo",
+              "2020 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "152 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "12 L"
+            ],
+            [
+              "Alto",
+              "1105 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RTR 200 4V",
+      "cat": "motocicleta",
+      "cc": "197.75 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3181936.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3181936.png"
+      ],
+      "colors": [
+        {
+          "name": "Negro brillante",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/3181936.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3181936.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "197.75 cc",
+        "Potencia": "20.23 HP",
+        "Peso en orden de marcha": "149 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Líquido de Freno",
+              "DOT 3 / DOT 4"
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "90/90-17 49P (Sin Cámara) (o) 90/90-17 M/C 49S (Sin Cámara)"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 270 mm (Tipo Pétalo)"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "130/70-17 M/C 62P Sin Cámara (o)130/70-17 M/C 62S Sin Cámara (o)130/70 R17 M/C 62P Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Disco de 240 mm (Tipo Pétalo)"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Monotubo - Monochoque"
+            ],
+            [
+              "Marco",
+              "Cuadro Rígido Sincronizado de Doble Armazón Dividido"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquillas Telescópicas"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Faro delantero LED AHO con luz de posición LED"
+            ],
+            [
+              "Batería",
+              "12V, 6Ah MF"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "20.23 HP @8500 rpm"
+            ],
+            [
+              "Válvulas por cilindro",
+              "4 Válvulas"
+            ],
+            [
+              "Desplazamiento",
+              "197.75 cc"
+            ],
+            [
+              "Potencia",
+              "20.23 HP"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, refrigerado por aceite"
+            ],
+            [
+              "Encendido",
+              "Arranque con Descarga Inductiva (IDI)"
+            ],
+            [
+              "Torque máximo",
+              "18.1 Nm a 7000 rpm"
+            ],
+            [
+              "tipo de carburador",
+              "KEIHIN, CW I (A)"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "180 mm"
+            ],
+            [
+              "Altura del Asiento",
+              "800 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1353 mm"
+            ],
+            [
+              "Reservar",
+              "2.5 L"
+            ],
+            [
+              "Ancho",
+              "790 mm"
+            ],
+            [
+              "Largo",
+              "2050 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "149 kg"
+            ],
+            [
+              "Alto",
+              "1105 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "12 L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RTR 180",
+      "cat": "motocicleta",
+      "cc": "177.4 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3178492.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3178492.png",
+        "/assets/catalog/tvs-20261130/3178536.png",
+        "/assets/catalog/tvs-20261130/3178503.png",
+        "/assets/catalog/tvs-20261130/3178514.png",
+        "/assets/catalog/tvs-20261130/3178525.png"
+      ],
+      "colors": [
+        {
+          "name": "Azul mate",
+          "hex": "#174583",
+          "img": "/assets/catalog/tvs-20261130/3178492.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3178492.png"
+          ]
+        },
+        {
+          "name": "Rojo Syrah",
+          "hex": "#8d1c34",
+          "img": "/assets/catalog/tvs-20261130/3178536.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3178536.png"
+          ]
+        },
+        {
+          "name": "Negro brillante",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/3178503.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3178503.png"
+          ]
+        },
+        {
+          "name": "Gris mate",
+          "hex": "#73777a",
+          "img": "/assets/catalog/tvs-20261130/3178514.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3178514.png"
+          ]
+        },
+        {
+          "name": "Blanco perla",
+          "hex": "#f3f3ee",
+          "img": "/assets/catalog/tvs-20261130/3178525.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3178525.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "177.4 cc",
+        "Potencia": "15.02 HP",
+        "Peso en orden de marcha": "139 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "90/90-17 49P Sin Cámara"
+            ],
+            [
+              "Líquido de Freno",
+              "DOT 3 / DOT 4"
+            ],
+            [
+              "Freno Delantero",
+              "Disco tipo pétalo de 270 mm de diámetro"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "120/70*17 Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Disco tipo pétalo de 200 mm de diámetro"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Shox monotubo invertido lleno de gas (MIG) con asistencia a resorte"
+            ],
+            [
+              "Marco",
+              "Synchro RÍGIDO de doble armazón"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquillas Telescópicas"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Halógeno HS1 12V 35/35W con AHO"
+            ],
+            [
+              "Batería",
+              "12V, 9Ah MF"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "15.02 HP @8500 rpm"
+            ],
+            [
+              "Válvulas por cilindro",
+              "2 Válvulas"
+            ],
+            [
+              "Desplazamiento",
+              "177.4 cc"
+            ],
+            [
+              "Potencia",
+              "15.02 HP"
+            ],
+            [
+              "Arranque",
+              "Arranque Eléctrico y A Pedal"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, refrigerado por aire,"
+            ],
+            [
+              "Torque máximo",
+              "14.1 Nm a 6500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Altura del Asiento",
+              "790 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "165 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1326 mm"
+            ],
+            [
+              "Largo",
+              "2085 mm"
+            ],
+            [
+              "Ancho",
+              "730 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "139 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "16 L"
+            ],
+            [
+              "Alto",
+              "1105 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RTR 160 4V FI",
+      "cat": "motocicleta",
+      "cc": "159.7 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3177190.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3177190.png"
+      ],
+      "colors": [
+        {
+          "name": "Negro Knight",
+          "hex": "#151515",
+          "img": "/assets/catalog/tvs-20261130/3177190.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3177190.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "159.7 cc",
+        "Potencia": "17 HP",
+        "Peso en orden de marcha": "145 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Líquido de Freno",
+              "DOT 3 / DOT 4"
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "90/90-17 Sin Cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco tipo pétalo de 270 mm de diámetro"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "110/80-17 Radial sin cámara / 130/70-17 Radial sin cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm de diámetro/Disco tipo pétalo de 200 mm de diámetro"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Monoamortiguador"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla telescópica"
+            ],
+            [
+              "Marco",
+              "Synchro RÍGIDO de doble armazón dividido"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Faro delantero LED AHO con luz de posición LED"
+            ],
+            [
+              "Batería",
+              "12V, 6Ah MF"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "17 HP @8700 RPM"
+            ],
+            [
+              "Inyección de combustible",
+              "Bosch - bucle cerrado."
+            ],
+            [
+              "Velocidad máxima",
+              "Deporte - 114 km/h Urbano/Lluvia - 103 km/h."
+            ],
+            [
+              "Válvulas por cilindro",
+              "4 válvulas"
+            ],
+            [
+              "Desplazamiento",
+              "159.7 cc"
+            ],
+            [
+              "Potencia",
+              "17 HP"
+            ],
+            [
+              "Arranque",
+              "Arranque Eléctrico"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, refrigerado por aceite"
+            ],
+            [
+              "Caja de cambios",
+              "Caja de cambios de 5 velocidades"
+            ],
+            [
+              "tipo de carburador",
+              "UCAL, CV"
+            ],
+            [
+              "Torque máximo",
+              "14.8 Nm @ 6500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Altura del Asiento",
+              "800 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "180 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1357 mm"
+            ],
+            [
+              "Ancho",
+              "790 mm"
+            ],
+            [
+              "Largo",
+              "2050 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "145 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "12 L"
+            ],
+            [
+              "Alto",
+              "1050 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RTR 160 2V Refresh",
+      "cat": "motocicleta",
+      "cc": "159.7 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3176883.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3176883.png",
+        "/assets/catalog/tvs-20261130/3176916.png",
+        "/assets/catalog/tvs-20261130/3176905.png",
+        "/assets/catalog/tvs-20261130/3176894.png",
+        "/assets/catalog/tvs-20261130/3176927.png"
+      ],
+      "colors": [
+        {
+          "name": "Azul",
+          "hex": "#205aa8",
+          "img": "/assets/catalog/tvs-20261130/3176883.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176883.png"
+          ]
+        },
+        {
+          "name": "Rojo Racing",
+          "hex": "#d82028",
+          "img": "/assets/catalog/tvs-20261130/3176916.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176916.png"
+          ]
+        },
+        {
+          "name": "Negro",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/3176905.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176905.png"
+          ]
+        },
+        {
+          "name": "Gris",
+          "hex": "#808080",
+          "img": "/assets/catalog/tvs-20261130/3176894.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176894.png"
+          ]
+        },
+        {
+          "name": "Blanco perla",
+          "hex": "#f3f3ee",
+          "img": "/assets/catalog/tvs-20261130/3176927.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176927.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "159.7 cc",
+        "Potencia": "16.2 HP",
+        "Peso en orden de marcha": "140 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "90/90-17 49P Sin Cámara"
+            ],
+            [
+              "Líquido de Freno",
+              "DOT 3 / DOT 4"
+            ],
+            [
+              "Freno Delantero",
+              "Disco tipo pétalo de 270 mm de diámetro"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "120/70*17 Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor - Tambor de 130 mm de diámetro , Disco - Disco tipo pétalo de 200 mm de diámetro"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Doble amortiguación asistido por gas MIG"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquillas Telescópicas"
+            ],
+            [
+              "Marco",
+              "Synchro RÍGIDO de doble armazón"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Halógeno HS1 12V 35/35W con AHO, lentes transparentes con MFR con luz de posición LED"
+            ],
+            [
+              "Batería",
+              "12V, 9Ah MF"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "16.2 HP @8250 RPM"
+            ],
+            [
+              "Válvulas por cilindro",
+              "2 Válvulas"
+            ],
+            [
+              "Desplazamiento",
+              "159.7 cc"
+            ],
+            [
+              "Potencia",
+              "16.2 HP"
+            ],
+            [
+              "Sistema de suministro de combustible",
+              "Carburador"
+            ],
+            [
+              "Arranque",
+              "Arranque Eléctrico y A Pedal"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, refrigerado por aire"
+            ],
+            [
+              "Caja de cambios",
+              "Caja de cambios de 5 velocidades"
+            ],
+            [
+              "Torque máximo",
+              "13.2 Nm a 6750 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "165 mm"
+            ],
+            [
+              "Altura del Asiento",
+              "790 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1300 mm"
+            ],
+            [
+              "Largo",
+              "2085 mm"
+            ],
+            [
+              "Ancho",
+              "730 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "140 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "16 L"
+            ],
+            [
+              "Alto",
+              "1105 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apache RR 310",
+      "cat": "motocicleta",
+      "cc": "312.2 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3176138.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3176138.png",
+        "/assets/catalog/tvs-20261130/3176149.png"
+      ],
+      "colors": [
+        {
+          "name": "Negro titanio",
+          "hex": "#242529",
+          "img": "/assets/catalog/tvs-20261130/3176138.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176138.png"
+          ]
+        },
+        {
+          "name": "Rojo Racing",
+          "hex": "#d82028",
+          "img": "/assets/catalog/tvs-20261130/3176149.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3176149.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "312.2 cc",
+        "Potencia": "33.5 HP",
+        "Peso en orden de marcha": "174 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Líquido de Freno",
+              "DOT 4"
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "110/70-ZR17 M/C 54W Sin cámara - Michelin ROAD5"
+            ],
+            [
+              "ABS",
+              "ABS de doble canal"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 300mm tipo Pétalo con ABS"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "150/60-ZR17 M/C 66W Sin cámara - Michelin ROAD5"
+            ],
+            [
+              "Freno Trasero",
+              "Disco de 240mm tipo Pétalo con ABS"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Marco enrejado, chasis dividido"
+            ],
+            [
+              "Suspensión Trasera",
+              "Basculante de aluminio fundido a presión de dos brazos. Amortiguador asistido por gas de pistón flotante monotubo"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla telescópica de cartucho invertido"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Proyector Bi-LED de 30W 13V"
+            ],
+            [
+              "Conjunto de Instrumentos",
+              "Conjunto conectado a pantalla TFT de 5\""
+            ],
+            [
+              "Batería",
+              "12V, 8Ah"
+            ],
+            [
+              "Faro Trasero",
+              "LED 4 W"
+            ]
+          ]
+        },
+        {
+          "title": "Rendimiento",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Aceleración 0-2 seg (velocidad en km/h)",
+              "46.77 km/h"
+            ],
+            [
+              "0-100km/h (tiempo en segundos)",
+              "7.17 s"
+            ],
+            [
+              "Velocidad máxima",
+              "160 km/h - Modo deportivo y carrera, 125 km/h - Modo urbano y lluvia"
+            ],
+            [
+              "0-60km/h (tiempo en segundos)",
+              "2.93 s"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Inyección de combustible",
+              "Bosch - Bucle cerrado RT-FI"
+            ],
+            [
+              "Potencia máxima",
+              "Modo deportivo y carrera - 33.5 HP a 9700 rpm  Modo urbano y lluvia - 25.8 HP a 7600 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "312.2 cc"
+            ],
+            [
+              "Potencia",
+              "33.5 HP"
+            ],
+            [
+              "Tipo",
+              "SI, 4 tiempos, 4 válvulas, un cilindro, refrigerado por líquido, inverso inclinado"
+            ],
+            [
+              "Torque máximo",
+              "Modo deportivo y carrera - 27.3 Nm a 7700 rpm ,Modo urbano y lluvia - 25 Nm a 6700 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Altura del Asiento",
+              "810 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "180 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1365 mm"
+            ],
+            [
+              "Largo",
+              "2001mm"
+            ],
+            [
+              "Ancho",
+              "786 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "174 kg"
+            ],
+            [
+              "Alto",
+              "1135 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "11 L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ronin",
+      "cat": "motocicleta",
+      "cc": "225 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3182896.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3182896.png",
+        "/assets/catalog/tvs-20261130/3183026.png"
+      ],
+      "colors": [
+        {
+          "name": "Gris galáctico",
+          "hex": "#6f737c",
+          "img": "/assets/catalog/tvs-20261130/3182896.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3182896.png"
+          ]
+        },
+        {
+          "name": "Naranja",
+          "hex": "#d56d36",
+          "img": "/assets/catalog/tvs-20261130/3183026.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3183026.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "225 cc",
+        "Potencia": "20.1 HP",
+        "Peso en orden de marcha": "160 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "110/70 - 17 sin cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 300 mm con ABS de doble canal"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "130/70 - 17 sin cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Disco de 240 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Bastidor rígido sincronizado dividido de doble cuna"
+            ],
+            [
+              "Suspensión Trasera",
+              "Mono Shock con precarga ajustable en 7 pasos"
+            ],
+            [
+              "Suspensión Delantera",
+              "41 mm USD"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "AHO, LED con lámpara de posición distintiva en forma de “T”"
+            ],
+            [
+              "Velocímetro",
+              "Totalmente digital: conectado"
+            ],
+            [
+              "Faro Trasero",
+              "LED 4 W"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "20.1 HP @ 7750 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "225 cc"
+            ],
+            [
+              "Potencia",
+              "20.1 HP"
+            ],
+            [
+              "Tipo",
+              "Monocilíndrico, 4 tiempos, 4 válvulas, SOHC, refrigerado por aceite"
+            ],
+            [
+              "Torque máximo",
+              "19.93 Nm a 3750 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Altura del Asiento",
+              "795 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "181 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1357 mm"
+            ],
+            [
+              "Largo",
+              "2040 mm"
+            ],
+            [
+              "Ancho",
+              "805 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "160 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "14 L"
+            ],
+            [
+              "Alto",
+              "1170 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS Raider FI",
+      "cat": "motocicleta",
+      "cc": "124.76 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2644486.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2644486.png",
+        "/assets/catalog/tvs-20261130/2644497.png",
+        "/assets/catalog/tvs-20261130/3653014.png"
+      ],
+      "colors": [
+        {
+          "name": "Amarillo",
+          "hex": "#ffd000",
+          "img": "/assets/catalog/tvs-20261130/2644486.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644486.png"
+          ]
+        },
+        {
+          "name": "Negro",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/2644497.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644497.png"
+          ]
+        },
+        {
+          "name": "Azul Fury",
+          "hex": "#2360a8",
+          "img": "/assets/catalog/tvs-20261130/3653014.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3653014.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.76 cc",
+        "Potencia": "12.73 HP",
+        "Peso en orden de marcha": "123 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "80/100 - 17 Sin Cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco- 240"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "100/90 - 17 Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor Trasero 130 SYNCRO  SBT"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Monoamortiguador"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla delantera telescópica con casquillo antifricción"
+            ],
+            [
+              "Marco",
+              "Cuna monotubo"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "LED"
+            ],
+            [
+              "Batería",
+              "Batería MF, 12 V 4 Ah"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "12.73 HP @ 8000 rpm"
+            ],
+            [
+              "Inyección de combustible",
+              "ETFi"
+            ],
+            [
+              "Desplazamiento",
+              "124.76 cc"
+            ],
+            [
+              "Potencia",
+              "12.73 HP"
+            ],
+            [
+              "Sistema de suministro de combustible",
+              "Inyección de combustible"
+            ],
+            [
+              "Arranque",
+              "Eléctrico"
+            ],
+            [
+              "Tipo",
+              "Un solo cilindro, refrigerado por aire y aceite, SI"
+            ],
+            [
+              "Caja de cambios",
+              "Caja de cambios de 5 velocidades"
+            ],
+            [
+              "Torque máximo",
+              "11.5 Nm @ 6500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "181 mm (sin carga)"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1326 mm"
+            ],
+            [
+              "Ancho",
+              "767 mm"
+            ],
+            [
+              "Largo",
+              "2080 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "123 kg"
+            ],
+            [
+              "Alto",
+              "1028 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "10 L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS Raider",
+      "cat": "motocicleta",
+      "cc": "124.76 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2648594.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2648594.png",
+        "/assets/catalog/tvs-20261130/2648627.png",
+        "/assets/catalog/tvs-20261130/2648616.png",
+        "/assets/catalog/tvs-20261130/2648605.png"
+      ],
+      "colors": [
+        {
+          "name": "Amarillo",
+          "hex": "#f6d500",
+          "img": "/assets/catalog/tvs-20261130/2648594.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2648594.png"
+          ]
+        },
+        {
+          "name": "Azul",
+          "hex": "#205aa8",
+          "img": "/assets/catalog/tvs-20261130/2648627.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2648627.png"
+          ]
+        },
+        {
+          "name": "Rojo",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2648616.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2648616.png"
+          ]
+        },
+        {
+          "name": "Negro",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/2648605.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2648605.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.76 cc",
+        "Potencia": "12.73 HP",
+        "Peso en orden de marcha": "120 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "80/100 - 17 Sin Cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco- 240"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "100/90 - 17 Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor Trasero 130 SYNCRO  SBT"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Monoamortiguador"
+            ],
+            [
+              "Marco",
+              "Cuna monotubo"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla delantera telescópica con casquillo antifricción"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "LED"
+            ],
+            [
+              "Batería",
+              "Batería MF, 12 V 4 Ah"
+            ],
+            [
+              "Faro Trasero",
+              "LED"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "12.73 HP @ 8000 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "124.76 cc"
+            ],
+            [
+              "Sistema de suministro de combustible",
+              "Carburador"
+            ],
+            [
+              "Potencia",
+              "12.73 HP"
+            ],
+            [
+              "Tipo",
+              "Un solo cilindro, refrigerado por aire y aceite, SI"
+            ],
+            [
+              "Arranque",
+              "Eléctrico"
+            ],
+            [
+              "Caja de cambios",
+              "Caja de cambios de 5 velocidades"
+            ],
+            [
+              "Torque máximo",
+              "11.5 Nm @ 6500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "181 mm (sin carga)"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1326 mm"
+            ],
+            [
+              "Ancho",
+              "767 mm"
+            ],
+            [
+              "Largo",
+              "2080 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "120 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "10 L"
+            ],
+            [
+              "Alto",
+              "1028 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HLX 150 5 Gear",
+      "cat": "motocicleta",
+      "cc": "147.49 CC",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2657204.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2657204.png",
+        "/assets/catalog/tvs-20261130/2657226.png",
+        "/assets/catalog/tvs-20261130/2657215.png"
+      ],
+      "colors": [
+        {
+          "name": "Azul",
+          "hex": "#174583",
+          "img": "/assets/catalog/tvs-20261130/2657204.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2657204.png"
+          ]
+        },
+        {
+          "name": "Negro medianoche",
+          "hex": "#151820",
+          "img": "/assets/catalog/tvs-20261130/2657226.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2657226.png"
+          ]
+        },
+        {
+          "name": "Rojo flama",
+          "hex": "#d92328",
+          "img": "/assets/catalog/tvs-20261130/2657215.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2657215.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "147.49 CC",
+        "Potencia": "11.93 HP",
+        "Peso en orden de marcha": "122 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "2.75 X 17, 41P, Duragrip"
+            ],
+            [
+              "Freno Delantero",
+              "Tambor de 130 mm Tipo Zapata Interna Expandible"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "100/90X17, 51P, Duragrip"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm Tipo Zapata Interna Expandible"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Amortiguador hidráulico"
+            ],
+            [
+              "Suspensión Delantera",
+              "Amortiguador telescópico con aceite"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Batería",
+              "12V, 5Ah"
+            ],
+            [
+              "Indicación de Cambios",
+              "12V, 1.7Wx5"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "Toma Constante de 5 Velocidades"
+            ],
+            [
+              "Potencia máxima",
+              "11.93 HP @7500rpm"
+            ],
+            [
+              "Embrague",
+              "Húmedo, Tipo Múltiples Discos"
+            ],
+            [
+              "Desplazamiento",
+              "147.49 CC"
+            ],
+            [
+              "Potencia",
+              "11.93 HP"
+            ],
+            [
+              "Arranque",
+              "Arranque Eléctrico y Arranque a Pedal"
+            ],
+            [
+              "Tipo",
+              "4 Tiempos, Refrigerado por Aire Natural"
+            ],
+            [
+              "Torque máximo",
+              "12.3Nm @ 5000 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Altura del Asiento",
+              "834 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "195 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1295 mm"
+            ],
+            [
+              "Largo",
+              "2040 mm"
+            ],
+            [
+              "Reservar",
+              "2 litros"
+            ],
+            [
+              "Ancho",
+              "745 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "122 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "12 litros"
+            ],
+            [
+              "Alto",
+              "1150 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stryker",
+      "cat": "motocicleta",
+      "cc": "124.53 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2656915.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2656915.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo volcánico",
+          "hex": "#c52127",
+          "img": "/assets/catalog/tvs-20261130/2656915.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2656915.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.53 cc",
+        "Potencia": "10.9 HP",
+        "Peso en orden de marcha": "117 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "2,75 x 17(mm), Sin Cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco, 240 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "90/ 90 - 17(mm), Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor, 130 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Bastidor tubular de una sola cuna"
+            ],
+            [
+              "Suspensión Trasera",
+              "Suspensión de resorte de serie"
+            ],
+            [
+              "Suspensión Delantera",
+              "Aceite telescópico amortiguado"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "Malla constante de 4 velocidades"
+            ],
+            [
+              "Potencia máxima",
+              "10.9 HP @ 8000 rpm"
+            ],
+            [
+              "Embrague",
+              "Húmedo - placa múltiple"
+            ],
+            [
+              "Desplazamiento",
+              "124.53 cc"
+            ],
+            [
+              "Potencia",
+              "10.9 HP"
+            ],
+            [
+              "Torque máximo",
+              "10.8 NM @ 5500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia Entre Ejes",
+              "1273 mm"
+            ],
+            [
+              "Largo",
+              "2013 mm"
+            ],
+            [
+              "Reservar",
+              "2.7 L"
+            ],
+            [
+              "Ancho",
+              "752 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "117 kg"
+            ],
+            [
+              "Alto",
+              "1085 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "14.5 (incluyendo reserva)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ZT 125",
+      "cat": "motocicleta",
+      "cc": "124.5 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2644901.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2644901.png"
+      ],
+      "colors": [
+        {
+          "name": "Azul y blanco",
+          "hex": "#2166b3",
+          "img": "/assets/catalog/tvs-20261130/2644901.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644901.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.5 cc",
+        "Potencia": "10.7 HP",
+        "Peso en orden de marcha": "110 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "70/ 90-19 mm"
+            ],
+            [
+              "Freno Delantero",
+              "Drum, 130 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "90/ 100-16 mm"
+            ],
+            [
+              "Freno Trasero",
+              "Disc, 240 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Serie de Resortes"
+            ],
+            [
+              "Suspensión Delantera",
+              "Hidráulica telescópica"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "Manual"
+            ],
+            [
+              "Potencia máxima",
+              "10.7 HP @ 8000 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "124.5 cc"
+            ],
+            [
+              "Potencia",
+              "10.7 HP"
+            ],
+            [
+              "Tipo",
+              "4 Tiempos, Refrigerado por Aire"
+            ],
+            [
+              "Arranque",
+              "Arranque eléctrico y a pedal"
+            ],
+            [
+              "Torque máximo",
+              "10.80 NM @ 5500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia Entre Ejes",
+              "1275 mm"
+            ],
+            [
+              "Largo",
+              "2000 mm"
+            ],
+            [
+              "Ancho",
+              "760 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "110 kg"
+            ],
+            [
+              "Alto",
+              "1075 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "14.5 L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sport",
+      "cat": "motocicleta",
+      "cc": "99.7 CC",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2644174.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2644174.png",
+        "/assets/catalog/tvs-20261130/2644185.png",
+        "/assets/catalog/tvs-20261130/2644196.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo volcánico",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2644174.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644174.png"
+          ]
+        },
+        {
+          "name": "Negro y rojo",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/2644185.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644185.png"
+          ]
+        },
+        {
+          "name": "Negro y azul",
+          "hex": "#1b283d",
+          "img": "/assets/catalog/tvs-20261130/2644196.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2644196.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "99.7 CC",
+        "Potencia": "7.4 HP",
+        "Peso en orden de marcha": "108 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "2.75 X 17 pulgadas"
+            ],
+            [
+              "Freno Delantero",
+              "Tambor de 130 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "3X17 pulgadas"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Con amortiguador ajustable de 5 pasos"
+            ],
+            [
+              "Suspensión Delantera",
+              "Horquilla hidráulica telescópica"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Indicator",
+              "12V, 10/10 W"
+            ],
+            [
+              "Faro Delantero",
+              "12V, 35/35 W"
+            ],
+            [
+              "Faro Trasero",
+              "12V, 10/10 W"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "Toma Constante de 4 Velocidades"
+            ],
+            [
+              "Potencia máxima",
+              "7.4 HP @7500rpm"
+            ],
+            [
+              "Desplazamiento",
+              "99.7 CC"
+            ],
+            [
+              "Potencia",
+              "7.4 HP"
+            ],
+            [
+              "Tipo",
+              "Motor de un cilindro, 4 tiempos, inyección de combustible, con arranque por chispa y refrigerado por aire."
+            ],
+            [
+              "Encendido",
+              "A/C Digital CDI"
+            ],
+            [
+              "Torque máximo",
+              "7.5Nm @ 5000 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "170 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1250 mm"
+            ],
+            [
+              "Reservar",
+              "2 litros"
+            ],
+            [
+              "Ancho",
+              "705 mm"
+            ],
+            [
+              "Largo",
+              "1950 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "108 kg"
+            ],
+            [
+              "Alto",
+              "170 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "12 litros"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS Jupiter 125",
+      "cat": "scooter",
+      "cc": "124.76 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/3736285.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/3736285.png",
+        "/assets/catalog/tvs-20261130/3736296.png"
+      ],
+      "colors": [
+        {
+          "name": "Morado",
+          "hex": "#6960a6",
+          "img": "/assets/catalog/tvs-20261130/3736285.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3736285.png"
+          ]
+        },
+        {
+          "name": "Gris",
+          "hex": "#808080",
+          "img": "/assets/catalog/tvs-20261130/3736296.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/3736296.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.76 cc",
+        "Potencia": "7.88 PS",
+        "Peso en orden de marcha": "109 Kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "90/90-12 Tubeless"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 220 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "90/90-12, Tubeless"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Amortiguador monotubo invertido con gas y resorte auxiliar, ajustable en 3 posiciones"
+            ],
+            [
+              "Suspensión Delantera",
+              "Hidráulica telescópica"
+            ],
+            [
+              "Marco",
+              "Estructura tipo underbone de alta rigidez"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "LED con lente transparente y reflector multifocal (MFR)"
+            ],
+            [
+              "Batería",
+              "12V, 4Ah MF"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "5.1±0.2 ltr"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "6 kW @ 6500 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "124.76 cc"
+            ],
+            [
+              "Potencia",
+              "7.88 PS"
+            ],
+            [
+              "Tipo",
+              "Monocilíndrico, 4 tiempos, enfriado por aire con encendido por chispa"
+            ],
+            [
+              "Torque máximo",
+              "10.5 Nm @ 4500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia Entre Ejes",
+              "1275 mm"
+            ],
+            [
+              "Largo",
+              "1852 mm"
+            ],
+            [
+              "Ancho",
+              "681 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "109 Kg"
+            ],
+            [
+              "Alto",
+              "1168 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ntorq 125 RE",
+      "cat": "scooter",
+      "cc": "124.79 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2659611.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2659611.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2659611.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2659611.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.79 cc",
+        "Potencia": "9.25 HP",
+        "Peso en orden de marcha": "118 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "Sin Cámara 100/80-12"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 220 mm con SBT"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "Sin Cámara 110/80-12"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm de Diámetro"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Resorte Helicoidal con Amortiguadores Hidráulicos"
+            ],
+            [
+              "Marco",
+              "Tipo Tubular Rectangular Underbone, con Gran Rigidez"
+            ],
+            [
+              "Suspensión Delantera",
+              "Suspensión Telescópica con Amortiguadores Hidráulicos"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "Luz LED"
+            ],
+            [
+              "Batería",
+              "12V, 4 Ah MF"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "9.25 HP @ 7500 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "124.79 cc"
+            ],
+            [
+              "Potencia",
+              "9.25 HP"
+            ],
+            [
+              "Tipo",
+              "Un Cilindro, 4 Tiempos, SI, Refrigerado por Aire"
+            ],
+            [
+              "Torque máximo",
+              "10.5 Nm @ 5500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "155mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1285mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "118 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "5.0 litros"
+            ],
+            [
+              "Dimensiones",
+              "1865x710x1160 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ntorq 125",
+      "cat": "scooter",
+      "cc": "124.79 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2656460.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2656460.png",
+        "/assets/catalog/tvs-20261130/2656471.png",
+        "/assets/catalog/tvs-20261130/2656482.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2656460.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2656460.png"
+          ]
+        },
+        {
+          "name": "Azul",
+          "hex": "#205aa8",
+          "img": "/assets/catalog/tvs-20261130/2656471.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2656471.png"
+          ]
+        },
+        {
+          "name": "Gris metálico",
+          "hex": "#7a818b",
+          "img": "/assets/catalog/tvs-20261130/2656482.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2656482.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "124.79 cc",
+        "Potencia": "8.78 HP",
+        "Peso en orden de marcha": "116 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "Sin Cámara 100/80-12"
+            ],
+            [
+              "Freno Delantero",
+              "Disco 220mm / 130 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "Sin cámara 110/80-12"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Amortiguador con Resorte Helicoidal tipo Hidráulico, lleno de Gas"
+            ],
+            [
+              "Marco",
+              "Tipo Tubular Rectangular Underbone, con Gran Rigidez"
+            ],
+            [
+              "Suspensión Delantera",
+              "Suspensión Telescópica"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "35/35W HS1"
+            ],
+            [
+              "Batería",
+              "12V, 4 Ah MF"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "8.78 HP @ 7500 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "124.79 cc"
+            ],
+            [
+              "Potencia",
+              "8.78 HP"
+            ],
+            [
+              "Tipo",
+              "Un Cilindro, 4 tiempos, SI, Refrigerado por Aire, OHC"
+            ],
+            [
+              "Torque máximo",
+              "10.5 Nm @ 5500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "155mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1285mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "116 kg"
+            ],
+            [
+              "Dimensiones",
+              "1865x710 (Disco) x1160 mm / 1865x 670 (Tambor) x1160 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "5.0 litros"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dazz",
+      "cat": "scooter",
+      "cc": "109,6 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2659415.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2659415.png",
+        "/assets/catalog/tvs-20261130/2659426.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo y negro",
+          "hex": "#c51c28",
+          "img": "/assets/catalog/tvs-20261130/2659415.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2659415.png"
+          ]
+        },
+        {
+          "name": "Rosado mate",
+          "hex": "#dd9cb0",
+          "img": "/assets/catalog/tvs-20261130/2659426.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2659426.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "109,6 cc",
+        "Potencia": "8.7 HP",
+        "Peso en orden de marcha": "93 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "80/90-14 M/C 40P Sin Cámara"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 200 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "90/80-14 M/C 43 Sin Cámara"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 130 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Suspensión Trasera",
+              "Amortiguador telescópico"
+            ],
+            [
+              "Suspensión Delantera",
+              "Amortiguador telescópico"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Batería",
+              "12V 3.5Ah"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "8.7 HP @ 7500rpm"
+            ],
+            [
+              "Desplazamiento",
+              "109,6 cc"
+            ],
+            [
+              "Potencia",
+              "8.7 HP"
+            ],
+            [
+              "Tipo",
+              "4 Tiempos, Refrigerado por Aire"
+            ],
+            [
+              "Arranque",
+              "Eléctrico y Pedal de Arranque"
+            ],
+            [
+              "Torque máximo",
+              "8.7 Nm@5500rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "150 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1240 mm"
+            ],
+            [
+              "Largo",
+              "1875 mm"
+            ],
+            [
+              "Ancho",
+              "670 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "93 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "5,1 litros"
+            ],
+            [
+              "Alto",
+              "1050 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neo NX",
+      "cat": "semiautomaticos",
+      "cc": "109.7cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2657435.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2657435.png",
+        "/assets/catalog/tvs-20261130/2657446.png"
+      ],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#171717",
+          "img": "/assets/catalog/tvs-20261130/2657435.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2657435.png",
+            "/assets/catalog/tvs-20261130/2657446.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "109.7cc",
+        "Potencia": "4.54 HP",
+        "Peso en orden de marcha": "101.5 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "2.5×17 - 38P"
+            ],
+            [
+              "Freno Delantero",
+              "Disco de 220 mm"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "2.75×17- 47P"
+            ],
+            [
+              "Freno Trasero",
+              "Tambor de 110 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Potencia máxima",
+              "4.54 HP @ 8000 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "109.7cc"
+            ],
+            [
+              "Potencia",
+              "4.54 HP"
+            ],
+            [
+              "Arranque",
+              "Arranque a Pedal y Eléctrico"
+            ],
+            [
+              "Tipo",
+              "4 Tiempos, Refrigerado por Aire"
+            ],
+            [
+              "Torque máximo",
+              "8.5 Nm @ 4500 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "150mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1260mm"
+            ],
+            [
+              "Ancho",
+              "665mm"
+            ],
+            [
+              "Largo",
+              "1940mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "101.5 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "4 litros"
+            ],
+            [
+              "Alto",
+              "1075mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS King Duramax",
+      "cat": "3ruedas",
+      "cc": "225.8 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2642750.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2642750.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2642750.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2642750.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "225.8 cc",
+        "Potencia": "10.06 HP",
+        "Peso en orden de marcha": "356 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de la llanta (trasera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "4.00 – 8, 6PR & 4.00 – 8, 6PR"
+            ],
+            [
+              "Freno Delantero",
+              "Tambor, Hidráulico"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "4.00 – 8, 6PR & 4.00 – 8, 6PR"
+            ],
+            [
+              "Tamaño de la llanta (delantera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Freno Trasero",
+              "Tambor, Hidráulico"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Semi Monocasco"
+            ],
+            [
+              "Suspensión Trasera",
+              "Tipo de Brazo Remolcado"
+            ],
+            [
+              "Suspensión Delantera",
+              "Tipo de Brazo Remolcado"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "35/35W, DC"
+            ],
+            [
+              "Lámpara de marcha atrás",
+              "21 W"
+            ],
+            [
+              "Batería",
+              "12V, 32 Ah"
+            ],
+            [
+              "Faro Trasero",
+              "21 W, 5W"
+            ],
+            [
+              "Lámpara de señal de giro",
+              "10 W"
+            ]
+          ]
+        },
+        {
+          "title": "Rendimiento",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Velocidad máxima",
+              "65 ± 2 km/h"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "4 velocidades hacia adelante y 1 reversa"
+            ],
+            [
+              "Potencia máxima",
+              "10.06 HP @ 4750 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "225.8 cc"
+            ],
+            [
+              "Potencia",
+              "10.06 HP"
+            ],
+            [
+              "Tipo",
+              "Motor SI, 4 tiempos, refrigerado por líquido"
+            ],
+            [
+              "Arranque",
+              "Arrancador eléctrico y manual"
+            ],
+            [
+              "Encendido",
+              "Controlado por transistor"
+            ],
+            [
+              "Torque máximo",
+              "18 Nm @ 2750 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Distancia al suelo",
+              "169 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1990 mm"
+            ],
+            [
+              "Ancho",
+              "1330 mm"
+            ],
+            [
+              "Largo",
+              "2645 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "356 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "7.5 ± 0.5 litros (Gasolina)"
+            ],
+            [
+              "Alto",
+              "1740 mm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS King Kargo",
+      "cat": "3ruedas",
+      "cc": "225.8 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2659916.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2659916.png",
+        "/assets/catalog/tvs-20261130/2659927.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#d6232b",
+          "img": "/assets/catalog/tvs-20261130/2659916.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2659916.png"
+          ]
+        },
+        {
+          "name": "Blanco",
+          "hex": "#ffffff",
+          "img": "/assets/catalog/tvs-20261130/2659927.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2659927.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "225.8 cc",
+        "Potencia": "10 HP",
+        "Peso en orden de marcha": "398 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de la llanta (trasera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "4.00 – 8.6 PR & 4.00 – 8.6 PR"
+            ],
+            [
+              "Freno Delantero",
+              "Tambor, Hidráulico"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "4.00 – 8.6 PR & 4.00 – 8.6 PR"
+            ],
+            [
+              "Tamaño de la llanta (delantera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Freno Trasero",
+              "Tambor, Hidráulico"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Semi Monocasco"
+            ],
+            [
+              "Suspensión Trasera",
+              "Tipo de brazo de arrastre"
+            ],
+            [
+              "Suspensión Delantera",
+              "Tipo de brazo de arrastre"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "35/35W, DC"
+            ],
+            [
+              "Lámpara de marcha atrás",
+              "21 W"
+            ],
+            [
+              "Luz de Stop",
+              "5 W"
+            ],
+            [
+              "Batería",
+              "12V, 32 Ah"
+            ],
+            [
+              "Faro Trasero",
+              "21 W"
+            ],
+            [
+              "Lámpara de señal de giro",
+              "10 W"
+            ]
+          ]
+        },
+        {
+          "title": "Rendimiento",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Velocidad máxima",
+              "63 ± 2 km/h"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "Manual de 4 velocidades,1 marcha atrás"
+            ],
+            [
+              "Potencia máxima",
+              "10 HP @ 4750 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "225.8 cc"
+            ],
+            [
+              "Potencia",
+              "10 HP"
+            ],
+            [
+              "Arranque",
+              "Eléctrico y Manual"
+            ],
+            [
+              "Tipo",
+              "4 tiempos, SOHC"
+            ],
+            [
+              "Encendido",
+              "Unidad de control electrónico"
+            ],
+            [
+              "Torque máximo",
+              "18.5 Nm @ 3000 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Marca hecha por las ruedas",
+              "1150 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "158 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1985 mm"
+            ],
+            [
+              "Largo",
+              "2930 mm"
+            ],
+            [
+              "Ancho",
+              "1300 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "398 kg"
+            ],
+            [
+              "Alto",
+              "1694 mm"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "15 +-0.5 litros"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TVS King Deluxe",
+      "cat": "3ruedas",
+      "cc": "199.26 cc",
+      "price": 0,
+      "img": "/assets/catalog/tvs-20261130/2657673.png",
+      "images": [
+        "/assets/catalog/tvs-20261130/2657673.png"
+      ],
+      "colors": [
+        {
+          "name": "Rojo vino",
+          "hex": "#76202d",
+          "img": "/assets/catalog/tvs-20261130/2657673.png",
+          "images": [
+            "/assets/catalog/tvs-20261130/2657673.png"
+          ]
+        }
+      ],
+      "spec": {
+        "Cilindrada": "199.26 cc",
+        "Potencia": "8.98 HP",
+        "Peso en orden de marcha": "347 kg"
+      },
+      "specSections": [
+        {
+          "title": "Neumáticos y Frenos",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Tamaño de la llanta (trasera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Tamaño de los Neumáticos (Delanteros)",
+              "4.00 – 8, 6PR"
+            ],
+            [
+              "Freno Delantero",
+              "Tambor"
+            ],
+            [
+              "Tamaño de los Neumáticos (Traseros)",
+              "4.00 – 8, 6PR"
+            ],
+            [
+              "Tamaño de la llanta (delantera)",
+              "3.00D x 8\""
+            ],
+            [
+              "Freno Trasero",
+              "Hidráulico"
+            ]
+          ]
+        },
+        {
+          "title": "Chasis y Suspensión",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Chasis",
+              "Semi Monocasco"
+            ],
+            [
+              "Suspensión Trasera",
+              "Resorte Helicoidal"
+            ],
+            [
+              "Suspensión Delantera",
+              "Brazo giratorio con amortiguador hidráulico"
+            ]
+          ]
+        },
+        {
+          "title": "Sistema Eléctrico",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Faro Delantero",
+              "35/35W, DC"
+            ],
+            [
+              "Lámpara de marcha atrás",
+              "21 W"
+            ],
+            [
+              "Luz de Stop",
+              "5 W"
+            ],
+            [
+              "Batería",
+              "12V, 32 Ah"
+            ],
+            [
+              "Faro Trasero",
+              "21 W, 5W"
+            ],
+            [
+              "Lámpara de señal de giro",
+              "10 W"
+            ]
+          ]
+        },
+        {
+          "title": "Rendimiento",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Velocidad máxima",
+              "60 ± 2 km/h"
+            ]
+          ]
+        },
+        {
+          "title": "Motor",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Transmisión",
+              "4 velocidades hacia adelante y 1 reversa"
+            ],
+            [
+              "Potencia máxima",
+              "8.98 HP @ 4750 rpm"
+            ],
+            [
+              "Desplazamiento",
+              "199.26 cc"
+            ],
+            [
+              "Potencia",
+              "8.98 HP"
+            ],
+            [
+              "Arranque",
+              "Arrancador eléctrico y manual"
+            ],
+            [
+              "Tipo",
+              "Motor Si de 4 tiempos, de un cilindro, refrigerado por aire"
+            ],
+            [
+              "Encendido",
+              "Sistema de Ignición"
+            ],
+            [
+              "Torque máximo",
+              "15 Nm @ 3000 rpm"
+            ]
+          ]
+        },
+        {
+          "title": "Dimensiones",
+          "icon": "🔧",
+          "rows": [
+            [
+              "Marca hecha por las ruedas",
+              "1150 mm"
+            ],
+            [
+              "Distancia al suelo",
+              "165 mm"
+            ],
+            [
+              "Distancia Entre Ejes",
+              "1990 mm"
+            ],
+            [
+              "Largo",
+              "2647 mm"
+            ],
+            [
+              "Ancho",
+              "1329 mm"
+            ],
+            [
+              "Peso en Orden de Marcha",
+              "347 kg"
+            ],
+            [
+              "Capacidad del Tanque de Combustible",
+              "8 litros (gasolina)"
+            ],
+            [
+              "Alto",
+              "1740 mm"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/catalog/tvs-20261130/3174706.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3174706?download=true",
+      "sha256": "188c71f4bffa369e31d11cfe5f98fa165f5fde49ee4d48ae5b136e04e2caa2bb",
+      "width": 800,
+      "height": 600,
+      "bytes": 70946
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3174695.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3174695?download=true",
+      "sha256": "e781df043b5566262ce3f9c61e355dbe8e9bb0b171670b10e397373d7e2e0c9a",
+      "width": 800,
+      "height": 600,
+      "bytes": 77840
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3182535.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3182535?download=true",
+      "sha256": "b0dcd7c9f6f1fa0c9a8153a52eddb0dfd70a5b0ca603507c344cd99e99470e52",
+      "width": 800,
+      "height": 600,
+      "bytes": 69528
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3182522.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3182522?download=true",
+      "sha256": "ae8e72ccee155c3ff52a8a8795d9e70dcd4b21868b68f78d092352afce2913b2",
+      "width": 800,
+      "height": 600,
+      "bytes": 60288
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3181936.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3181936?download=true",
+      "sha256": "ebd48ed06009351688752602ffd972542da71026b019fcd0be0eb232e33b1b43",
+      "width": 800,
+      "height": 600,
+      "bytes": 66196
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3178536.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3178536?download=true",
+      "sha256": "04a164e0416d6ef2c1a6f306daed61a0a07ab13321a19a91a66f549a399e2c4d",
+      "width": 800,
+      "height": 600,
+      "bytes": 74110
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3178503.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3178503?download=true",
+      "sha256": "36bb8c2fe133b69a51d6575764f9897d072b4d8b5516164838c26bd920dd45d8",
+      "width": 800,
+      "height": 600,
+      "bytes": 63650
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3178514.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3178514?download=true",
+      "sha256": "da3c8d424085963ef220d89b5d13b6ef5d92db1a6fcdf7339fbba5c184e46b96",
+      "width": 800,
+      "height": 600,
+      "bytes": 74772
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3178492.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3178492?download=true",
+      "sha256": "08f6f0ffed6a828906c88b54ed0042ee1c7a63032126a40cb68124e0c7f812c7",
+      "width": 800,
+      "height": 600,
+      "bytes": 75646
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3178525.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3178525?download=true",
+      "sha256": "c370cf800517160961f3d4fe8fd11891ccff06b7264c4cf9393362277895a79d",
+      "width": 800,
+      "height": 600,
+      "bytes": 68318
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3177190.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3177190?download=true",
+      "sha256": "dfe1a91d4cebb75cf7323b48db8b9bd45e5600d699caee9c8f2add7e347b5f9e",
+      "width": 800,
+      "height": 600,
+      "bytes": 77970
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176916.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176916?download=true",
+      "sha256": "bcc7ce4fcdcd87ce10b7c60e9ca887bc5685914f615e1be54b9f039f960505e7",
+      "width": 800,
+      "height": 600,
+      "bytes": 82966
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176905.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176905?download=true",
+      "sha256": "e3b8f5100d8adfc017b2001180b2f688e81a77d848c2aa43e34cc18a0866dc2d",
+      "width": 800,
+      "height": 600,
+      "bytes": 83544
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176894.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176894?download=true",
+      "sha256": "eaa691f98e448ff22551a6735d5e58109b294b6f2a9762972541e6d86d4460f5",
+      "width": 800,
+      "height": 600,
+      "bytes": 71118
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176883.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176883?download=true",
+      "sha256": "2d257f23ce47660c109f3cfa6188b52484d41d66aed4ca27e9d522f6bff9be4e",
+      "width": 800,
+      "height": 600,
+      "bytes": 76656
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176927.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176927?download=true",
+      "sha256": "7c7a174703f05c2258a8a8a62f619bf52111d39285937c83b8d5be8a3e721459",
+      "width": 800,
+      "height": 600,
+      "bytes": 82756
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176149.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176149?download=true",
+      "sha256": "e353cd31a839f0fee5c97261fad48cbfb83894cc05c3484d63586b4137475cee",
+      "width": 800,
+      "height": 600,
+      "bytes": 52620
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3176138.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3176138?download=true",
+      "sha256": "3c3ccfd6df4add336c62d04a6e9749fad726354a08df71f14c773d81eadd5ddc",
+      "width": 800,
+      "height": 600,
+      "bytes": 52228
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3183026.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3183026?download=true",
+      "sha256": "a3f2823817eec208454b5d5e5d0509d7fb5c8c302f17d6f22e38f9070128d693",
+      "width": 800,
+      "height": 600,
+      "bytes": 65808
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3182896.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3182896?download=true",
+      "sha256": "b94302413f4599c8b524862b89c0421c6f89bf3c747b0b89027b26f71e09e0bc",
+      "width": 800,
+      "height": 600,
+      "bytes": 66176
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644497.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644497?download=true",
+      "sha256": "11fa8a8814f9e7df6a9d5eb1d0d5353360efaed876d1ff5dfc9bac89053fccdd",
+      "width": 800,
+      "height": 600,
+      "bytes": 67846
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3653014.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3653014?download=true",
+      "sha256": "13f08f60fb9a246fb22fccd9729d385f13f085c1dda05f2d616a427241fe759d",
+      "width": 800,
+      "height": 600,
+      "bytes": 72104
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644486.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644486?download=true",
+      "sha256": "82ddb0b9b75f0eeafb171d41ae138d26a909c30562f2aadbe3c4537afde397e2",
+      "width": 800,
+      "height": 600,
+      "bytes": 60076
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2648627.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2648627?download=true",
+      "sha256": "443960f06724b4fb9b66152632a638afc686dfa315ebca8aa876867e5552478e",
+      "width": 800,
+      "height": 600,
+      "bytes": 66686
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2648616.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2648616?download=true",
+      "sha256": "e777551370bc4e7f4a2c70a6a652982eb666c7e38be507a7c152aa06f1de345e",
+      "width": 800,
+      "height": 600,
+      "bytes": 48200
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2648605.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2648605?download=true",
+      "sha256": "f69b9cb04843b9fab00ec095021b17d306f7447ad2164200cd9930cc65cfe727",
+      "width": 880,
+      "height": 650,
+      "bytes": 52136
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2648594.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2648594?download=true",
+      "sha256": "6324cd9cd6329c8db710ca829dbaf8d6a3838d11e225900d316a9ab73a36fd1f",
+      "width": 800,
+      "height": 600,
+      "bytes": 58960
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657226.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657226?download=true",
+      "sha256": "b0156fa05454f8d53e30058a76c71a5ddbd76bbd2adeaa3e05bb70cc78877cff",
+      "width": 800,
+      "height": 600,
+      "bytes": 66068
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657204.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657204?download=true",
+      "sha256": "0ad99b64d246d1619c327e18db4049b8838140dae67408f67aee712929c64b1a",
+      "width": 800,
+      "height": 600,
+      "bytes": 67780
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657215.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657215?download=true",
+      "sha256": "b8fd38f00eec1b8b138586f039f41b310c8be442876ee43fed8f228165ef51c5",
+      "width": 800,
+      "height": 600,
+      "bytes": 79974
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2656915.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2656915?download=true",
+      "sha256": "2eda192b94457fa16158f061cfecf372fd8b67d865c370e720093a306256da69",
+      "width": 800,
+      "height": 600,
+      "bytes": 56840
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644901.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644901?download=true",
+      "sha256": "f206db7e65f51a310c77ebb195d8209fc8fc859749910d9f34314abdc3e08cb5",
+      "width": 800,
+      "height": 600,
+      "bytes": 66342
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644174.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644174?download=true",
+      "sha256": "327eb8a4533e07a702b6519218282a23024596616ef00dc6275d116df6bc0a27",
+      "width": 800,
+      "height": 600,
+      "bytes": 70094
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644185.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644185?download=true",
+      "sha256": "a4adab65bfc2eb9b64a37a2cb20d05c3d05e33a8a2986b524fb4e63df87d95fd",
+      "width": 800,
+      "height": 600,
+      "bytes": 77900
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2644196.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2644196?download=true",
+      "sha256": "aea5c585fa675518f50e11b686bfc61db887c4df1569ac175b2967a966c4d8b9",
+      "width": 800,
+      "height": 600,
+      "bytes": 76476
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3736296.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3736296?download=true",
+      "sha256": "90ffb9d4c03dcde56007391bcf5aef790860b4265a43faf2a95e1b0328532d10",
+      "width": 800,
+      "height": 600,
+      "bytes": 41758
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/3736285.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/3736285?download=true",
+      "sha256": "70b2c5f48dbcfdbeaf37540cbe6c846486768e1966dcc471c04413cbc3e0a5a1",
+      "width": 800,
+      "height": 600,
+      "bytes": 46426
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2659611.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2659611?download=true",
+      "sha256": "ce50769148194b3cbb2009d47375839eb5ffefef672426e633a41d60854f2162",
+      "width": 800,
+      "height": 600,
+      "bytes": 54396
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2656471.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2656471?download=true",
+      "sha256": "bed0d05c4dea880bb6a9239124a91c71fc694dce3f8565c4e87bca44893b839e",
+      "width": 800,
+      "height": 600,
+      "bytes": 29668
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2656482.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2656482?download=true",
+      "sha256": "17f461dca883487bd90fa6d0afb9b89cb5fa8dd66f379ae4372243e10942d22e",
+      "width": 800,
+      "height": 600,
+      "bytes": 42372
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2656460.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2656460?download=true",
+      "sha256": "745ca32cd37a3dac7b5010207e6bec5d225f697645c75c79f857a6b813a502b6",
+      "width": 800,
+      "height": 600,
+      "bytes": 35654
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2659426.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2659426?download=true",
+      "sha256": "c5a65aea166aed0989d67c36d39c88d9b15a3486d7bf19350ee95a3ed053e017",
+      "width": 880,
+      "height": 650,
+      "bytes": 56754
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2659415.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2659415?download=true",
+      "sha256": "51711f6a64716965a8b9322ff94bcae1623a3d6dfe3c08997a190f14611d2b2c",
+      "width": 800,
+      "height": 600,
+      "bytes": 52088
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657435.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657435?download=true",
+      "sha256": "60a37425cb6eb75035b305ef890a1ccd4f4cb9ae404a7d8c4349fbebed82d1a3",
+      "width": 800,
+      "height": 600,
+      "bytes": 65264
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657446.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657446?download=true",
+      "sha256": "67467f20110983e6d43b9a7f713897a9027ffcbd9720a39b18294d8f619dfba8",
+      "width": 800,
+      "height": 600,
+      "bytes": 35058
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2642750.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2642750?download=true",
+      "sha256": "6b55ecfd9360d984a42032f219c9d88f2e9cb7935e3d02da86a59a8895e19181",
+      "width": 800,
+      "height": 600,
+      "bytes": 44966
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2659916.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2659916?download=true",
+      "sha256": "ed7c7181c8f251cd3b52fa0e8176766362a0226b78c04821ee5a6feada2e9b23",
+      "width": 607,
+      "height": 430,
+      "bytes": 33334
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2659927.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2659927?download=true",
+      "sha256": "104304bddbc40f59c067c39513ceca271bde4c12a286bca88613b3ea595511c5",
+      "width": 800,
+      "height": 600,
+      "bytes": 44226
+    },
+    {
+      "path": "/assets/catalog/tvs-20261130/2657673.png",
+      "source": "https://guatemala.tvsmotor.com/o/commerce-media/accounts/54068/images/2657673?download=true",
+      "sha256": "37da05eed7fe4d5c969d65f9f9ea89dd3d9afe1256c983d349dde26e9286cdc9",
+      "width": 800,
+      "height": 600,
+      "bytes": 58448
+    }
+  ],
+  "aliases": {
+    "Apache RTR 200 4V": "Apache RTR 200",
+    "TVS Raider": "Raider 125",
+    "HLX 150 5 Gear": "HLX 150",
+    "Ntorq 125": "NTorq 125",
+    "TVS King Deluxe": "King Deluxe"
+  }
+}
