@@ -58,5 +58,5 @@ test('removes the new navigation/showroom and preserves original rich detail cod
  html=html.replace('<link rel="stylesheet" href="/assets/css/whatsapp-inbox.css?v=20261127">\n<script defer src="/assets/js/whatsapp-inbox.js?v=20261127"></script>\n','');
  html=html.replace('<link rel="stylesheet" href="assets/css/sequence-360.css?v=20261124">\n<script defer src="assets/js/sequence-360.js?v=20261124"></script>\n','').replace(",spin360:JSON.parse(f.get('spin360')||'null')",'');
  const data=Buffer.from(html),hash=createHash('sha1').update(Buffer.from('blob '+data.length+'\0')).update(data).digest('hex');
- assert.equal(hash,'87fc7333642c329df57ca4c80e05d7d3a73d6d43','Approved four-category page, rich modal, pricing and payment code must stay unchanged.');
+ assert.equal(hash,'cdeafe215bdc329e510470ab31d5d519c7e10ca1','Approved catalog page, including pending-price guards, must stay unchanged.');
 });
