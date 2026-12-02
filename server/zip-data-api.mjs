@@ -7,7 +7,21 @@ import {createWhatsApp,phone} from './whatsapp.mjs';
 
 const scrypt=promisify(scryptCb);
 const digest=x=>createHash('sha256').update(x).digest('hex');
-const roles=new Set(['admin','gerencia','vendedor','freelance']);
+export const portalRoles=Object.freeze(['admin','gerencia','vendedor','freelance']);
+const roles=new Set(portalRoles);
+export function assignedPortals(account){
+ if(account.role==='admin')return [...portalRoles];
+ return portalRoles.filter(role=>role===account.role||(Array.isArray(account.portal_roles)&&account.portal_roles.includes(role)));
+}
+export function portalIdentity(account,requested){
+ const allowed=assignedPortals(account),role=requested||account.role;
+ if(!roles.has(role)||!allowed.includes(role))return null;
+ return {id:account.id,username:account.username,name:account.name,role,accountRole:account.role,portalRoles:allowed};
+}
+export function validatePortalAssignments(input,primary){
+ if(input!==undefined&&(!Array.isArray(input)||input.length>4||input.some(role=>!roles.has(role))))throw problem('Revisa los portales asignados.');
+ return assignedPortals({role:primary,portal_roles:input||[]});
+}
 const manager=u=>u&&['admin','gerencia'].includes(u.role);
 const problem=(message,status=400)=>Object.assign(new Error(message),{status});
 const publicKeys=new Set(['tvsCatalog','tvs_SiteSettings','tvsSiteSettings','tvs_DesignSettings','tvs_PrequalConfig','tvsWhatsapp','tvs_Whatsapp','freelanceProgramConfig']);
@@ -76,7 +90,7 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   await c.query("INSERT INTO crm.zip_records(bucket,record_id,owner_id,encrypted_payload,dedupe_key) VALUES('leads',$1,$2,$3,$4) ON CONFLICT(bucket,record_id) DO UPDATE SET owner_id=EXCLUDED.owner_id,encrypted_payload=EXCLUDED.encrypted_payload,updated_at=now(),version=crm.zip_records.version+1",[id,ownerId,await seal('leads',id,p),found?.dedupe_key||'wa:'+meta.phone]);return {id,ownerId};
  }
  const whatsapp=createWhatsApp({db,seal,unseal,transaction,linkLead:linkWhatsAppLead,env});
- async function user(req){const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tvsCRM='))?.slice(7);if(!/^[a-f0-9]{64}$/.test(token||''))return null;const {rows}=await db.query('SELECT u.id,u.username,u.name,u.role FROM crm.sessions s JOIN crm.users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.active',[digest(token)]);return rows[0]&&roles.has(rows[0].role)?rows[0]:null;}
+ async function user(req){const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tvsCRM='))?.slice(7);if(!/^[a-f0-9]{64}$/.test(token||''))return null;const {rows}=await db.query('SELECT u.id,u.username,u.name,u.role,u.portal_roles,s.portal_role FROM crm.sessions s JOIN crm.users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.active',[digest(token)]);return rows[0]?portalIdentity(rows[0],rows[0].portal_role):null;}
  function cookie(res,token,age){res.setHeader('Set-Cookie',`tvsCRM=${token}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=${age}; Secure`);}
  function checkOrigin(req){const base=env.PUBLIC_ORIGIN||'https://tvssancris.com';if(req.headers.origin&&req.headers.origin!==base)throw problem('Origen no permitido.',403);if(req.headers['sec-fetch-site']==='cross-site')throw problem('Origen no permitido.',403);}
  const binding=req=>digest((req.socket?.remoteAddress||'')+'|'+(req.headers['user-agent']||''));
@@ -93,8 +107,8 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
    const grouped={};for(const r of rows){const payload=await unseal(r.bucket,r.record_id,r.encrypted_payload);if(!recordVisible(r.bucket,{...r,payload},u))continue;(grouped[r.bucket]??=[]).push(payload);versions[r.bucket+':'+r.record_id]=Number(r.version);}
    for(const [bucket,rows] of Object.entries(grouped))if(canonical[bucket])values[canonical[bucket]]=JSON.stringify(rows);
    if(u.role==='admin'){
-    const {rows}=await db.query('SELECT id,username,name,role,active,updated_at FROM crm.users ORDER BY created_at');values.tvsPortalUsers=JSON.stringify(rows.map(r=>({id:r.id,username:r.username,name:r.name,role:r.role,blocked:!r.active})));for(const r of rows)versions['users:'+r.id]=new Date(r.updated_at).getTime();
-   }else values.tvsPortalUsers=JSON.stringify([{id:u.id,username:u.username,name:u.name,role:u.role,blocked:false}]);
+    const {rows}=await db.query('SELECT id,username,name,role,active,updated_at,portal_roles FROM crm.users ORDER BY created_at');values.tvsPortalUsers=JSON.stringify(rows.map(r=>({id:r.id,username:r.username,name:r.name,role:r.role,portalRoles:assignedPortals(r),blocked:!r.active})));for(const r of rows)versions['users:'+r.id]=new Date(r.updated_at).getTime();
+   }else values.tvsPortalUsers=JSON.stringify([{id:u.id,username:u.username,name:u.name,role:u.accountRole||u.role,portalRoles:u.portalRoles||[u.role],blocked:false}]);
   }
   values.tvsFreelanceReferrals=values.tvs_FreelanceReferrals||'[]';
   return {values,versions,user:u,project:'wvhzqukukzzwoevbgare'};
@@ -125,14 +139,15 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   }
   return {key:k,version:Number(result.rows[0].version)};
  }
- async function updateUser(c,u,change){if(u.role!=='admin')throw problem('Solo Administración puede gestionar usuarios.',403);const id=uuid(cleanId(change.id)),prev=(await c.query('SELECT id,username,name,role,active,updated_at FROM crm.users WHERE id=$1 FOR UPDATE',[id])).rows[0];if(Number(prev?new Date(prev.updated_at).getTime():0)!==Number(change.version||0))throw problem('El usuario fue actualizado. Recarga la lista.',409);
+ async function updateUser(c,u,change){if(u.role!=='admin')throw problem('Solo Administración puede gestionar usuarios.',403);const id=uuid(cleanId(change.id)),prev=(await c.query('SELECT id,username,name,role,active,updated_at,portal_roles FROM crm.users WHERE id=$1 FOR UPDATE',[id])).rows[0];if(Number(prev?new Date(prev.updated_at).getTime():0)!==Number(change.version||0))throw problem('El usuario fue actualizado. Recarga la lista.',409);
   if(change.deleted){if(id===u.id)throw problem('No puedes eliminar tu propia cuenta.',403);await c.query('UPDATE crm.users SET active=false,updated_at=now() WHERE id=$1',[id]);await c.query('DELETE FROM crm.sessions WHERE user_id=$1',[id]);return {id:change.id,version:0};}
   const p=change.payload;if(!p||!roles.has(p.role)||!/^[\p{L}\p{N}_.@+-]{3,100}$/u.test(p.username||'')||!text(p.name))throw problem('Revisa los datos del usuario.');if(id===u.id&&(p.blocked||p.role!=='admin'))throw problem('No puedes bloquear o quitar el perfil de tu propia cuenta.',403);
+  const allowed=validatePortalAssignments(p.portalRoles===undefined?prev?.portal_roles:p.portalRoles,p.role);
   const hash=p.password?await hashPassword(p.password):null;if(!prev&&!hash)throw problem('Ingresa una contraseña de al menos 16 caracteres.');
-  const r=await c.query('INSERT INTO crm.users(id,username,name,role,password_hash,active) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(id) DO UPDATE SET username=EXCLUDED.username,name=EXCLUDED.name,role=EXCLUDED.role,password_hash=COALESCE($7,crm.users.password_hash),active=EXCLUDED.active,updated_at=now() RETURNING updated_at',[id,p.username,text(p.name),p.role,hash||'',!p.blocked,hash]);
-  if(prev&&(hash||prev.role!==p.role||!p.blocked!==prev.active))await c.query('DELETE FROM crm.sessions WHERE user_id=$1',[id]);
-  if(p.role==='freelance')await c.query('INSERT INTO crm.freelance_profiles(user_id,referral_code) VALUES($1,$2) ON CONFLICT(user_id) DO NOTHING',[id,'F-'+digest(id).slice(0,10).toUpperCase()]);
-  return {id:change.id,version:new Date(r.rows[0].updated_at).getTime(),payload:{...safePayload(p),id:change.id}};
+  const r=await c.query('INSERT INTO crm.users(id,username,name,role,password_hash,active,portal_roles) VALUES($1,$2,$3,$4,$5,$6,$8::text[]) ON CONFLICT(id) DO UPDATE SET username=EXCLUDED.username,name=EXCLUDED.name,role=EXCLUDED.role,password_hash=COALESCE($7,crm.users.password_hash),active=EXCLUDED.active,portal_roles=EXCLUDED.portal_roles,updated_at=now() RETURNING updated_at',[id,p.username,text(p.name),p.role,hash||'',!p.blocked,hash,allowed]);
+  if(prev&&(hash||prev.role!==p.role||!p.blocked!==prev.active||JSON.stringify(assignedPortals(prev))!==JSON.stringify(allowed)))await c.query('DELETE FROM crm.sessions WHERE user_id=$1',[id]);
+  if(allowed.includes('freelance'))await c.query('INSERT INTO crm.freelance_profiles(user_id,referral_code) VALUES($1,$2) ON CONFLICT(user_id) DO NOTHING',[id,'F-'+digest(id).slice(0,10).toUpperCase()]);
+  return {id:change.id,version:new Date(r.rows[0].updated_at).getTime(),payload:{...safePayload(p),portalRoles:allowed,id:change.id}};
  }
  async function updateRecord(c,u,bucket,change){
   if(bucket==='users')return updateUser(c,u,change);
@@ -205,8 +220,8 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
     limited(req,'verify',100);const input=await body(req);if(!['login','prequalification','freelance','chat','referral','credit','finalize'].includes(input.action))throw problem('Formulario desconocido.');await verifyCaptcha(input.token,input.action);if(receipts.size>3000)for(const [k,v] of receipts)if(v.until<Date.now())receipts.delete(k);const receipt=randomBytes(32).toString('hex');receipts.set(receipt,{binding:binding(req),action:input.action,until:Date.now()+90000});json(res,200,{verified:true,receipt});return true;
    }
    if(path==='/api/zip/login'&&method==='POST'){
-    const input=await body(req);limited(req,'login',8);await proof(req,'login',input.receipt);const name=text(input.username,100);const r=(await db.query('SELECT id,username,name,role,password_hash,active FROM crm.users WHERE username=$1',[name])).rows[0];const dummy='scrypt$'+'0'.repeat(32)+'$'+'0'.repeat(128);const valid=await matchesPassword(input.password,r?.password_hash||dummy);if(!r||!valid||!r.active||!roles.has(r.role)||r.role!==input.role)throw problem('Usuario, contraseña o perfil incorrectos.',401);
-    const token=randomBytes(32).toString('hex');await db.query('INSERT INTO crm.sessions(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval \'8 hours\')',[digest(token),r.id]);cookie(res,token,28800);delete r.password_hash;delete r.active;json(res,200,await state(r));return true;
+    const input=await body(req);limited(req,'login',8);await proof(req,'login',input.receipt);const name=text(input.username,100);const r=(await db.query('SELECT id,username,name,role,password_hash,active,portal_roles FROM crm.users WHERE username=$1',[name])).rows[0];const dummy='scrypt$'+'0'.repeat(32)+'$'+'0'.repeat(128);const valid=await matchesPassword(input.password,r?.password_hash||dummy);if(!r||!valid||!r.active||!portalIdentity(r,input.role)||!roles.has(input.role))throw problem('Usuario, contraseña o perfil incorrectos.',401);
+    const token=randomBytes(32).toString('hex');await db.query('INSERT INTO crm.sessions(token_hash,user_id,expires_at,portal_role) VALUES($1,$2,now()+interval \'8 hours\',$3)',[digest(token),r.id,input.role]);cookie(res,token,28800);json(res,200,await state(portalIdentity(r,input.role)));return true;
    }
    if(path==='/api/zip/chat'&&method==='POST'){
     limited(req,'chat',40);let input;try{input=JSON.parse((await rawBody(req,24000)).toString('utf8'))}catch(e){if(e.status)throw e;throw problem('Consulta inválida.');}
@@ -219,6 +234,12 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
    if(path==='/api/zip/state'&&method==='GET'){json(res,200,await state(u));return true;}
    if(path==='/api/zip/public'&&method==='POST'){json(res,201,await publicRecord(req,await body(req)));return true;}
    if(!u)throw problem('Inicia sesión nuevamente para guardar tus datos.',401);
+   if(path==='/api/zip/portal'&&method==='POST'){
+    const input=await body(req);if(!roles.has(input.role)||!u.portalRoles.includes(input.role))throw problem('No tienes acceso a este portal.',403);
+    const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tvsCRM='))?.slice(7)||'';
+    await db.query('UPDATE crm.sessions SET portal_role=$2 WHERE token_hash=$1 AND user_id=$3',[digest(token),input.role,u.id]);
+    json(res,200,await state({...u,role:input.role}));return true;
+   }
    if(path==='/api/zip/logout'&&method==='POST'){const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tvsCRM='))?.slice(7)||'';await db.query('DELETE FROM crm.sessions WHERE token_hash=$1',[digest(token)]);cookie(res,'',0);json(res,200,{ok:true});return true;}
    if(path.startsWith('/api/zip/whatsapp/')){if(method!=='GET')limited(req,'whatsapp',120);return await whatsapp.handle(req,res,u,path,method==='POST'?await body(req):{});}
    if(path.startsWith('/api/zip/files/')){await files(req,res,u,path,method);return true;}
