@@ -52,3 +52,23 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })(typeof window==='object'?window:globalThis);
+
+/* Load the isolated PDF photo fix before running an export. */
+(function(){
+ if(typeof document==='undefined'||!document.head||typeof window.downloadTechnicalSheetPDF!=='function')return;
+ const originalExport=window.downloadTechnicalSheetPDF;
+ let ready;
+ function ensurePdfImages(){
+  if(window.TVSPdfImages)return Promise.resolve();
+  if(!ready)ready=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='/assets/js/pdf-images.js?v=20261202';
+   script.onload=resolve;script.onerror=()=>{ready=null;reject(new Error('No se pudo cargar el módulo de fotografías del PDF.'));};
+   document.head.appendChild(script);
+  });
+  return ready;
+ }
+ window.downloadTechnicalSheetPDF=async function(button){
+  try{await ensurePdfImages();}catch(error){alert(error.message);return;}
+  return originalExport.call(this,button);
+ };
+})();
