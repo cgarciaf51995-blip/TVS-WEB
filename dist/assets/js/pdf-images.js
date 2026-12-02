@@ -21,3 +21,13 @@ async function opaqueJpeg(source){
 }
 root.TVSPdfImages={opaqueJpeg};
 })(typeof window==='object'?window:globalThis);
+
+/* The original PDF exporter calls this global helper for its motorcycle photo. */
+if(typeof window==='object'&&typeof document==='object'){
+ window.imageToDataURL=async function(source){
+  try{
+   const visible=document.getElementById('rbImage');
+   return await window.TVSPdfImages.opaqueJpeg(visible?.currentSrc||visible?.src||source);
+  }catch(error){console.warn('La imagen no pudo incluirse en el PDF:',error);return null;}
+ };
+}
