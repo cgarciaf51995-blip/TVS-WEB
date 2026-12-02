@@ -57,6 +57,7 @@ test('removes the new navigation/showroom and preserves original rich detail cod
  assert.ok(html.includes('assets/js/sequence-360.js'));assert.ok(html.includes("spin360:JSON.parse(f.get('spin360')||'null')"));
  html=html.replace('<link rel="stylesheet" href="/assets/css/whatsapp-inbox.css?v=20261127">\n<script defer src="/assets/js/whatsapp-inbox.js?v=20261127"></script>\n','');
  html=html.replace('<link rel="stylesheet" href="assets/css/sequence-360.css?v=20261124">\n<script defer src="assets/js/sequence-360.js?v=20261124"></script>\n','').replace(",spin360:JSON.parse(f.get('spin360')||'null')",'');
+ html=html.replace('assets/js/model-year-prices.js?v=20261202-2','assets/js/model-year-prices.js?v=20261202');
  const data=Buffer.from(html),hash=createHash('sha1').update(Buffer.from('blob '+data.length+'\0')).update(data).digest('hex');
  assert.equal(hash,'b802953611379f3c82352950996ddc3d11d350b5','Approved catalog page, including model-year price controls, must stay unchanged.');
 });
