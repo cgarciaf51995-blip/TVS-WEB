@@ -51,7 +51,7 @@ export function validateOwnerEdit(bucket,previous,next,user){
  }
  if(bucket==='requests'){
   if(!previous)throw problem('Solo Gerencia puede solicitar papelería.',403);
-  if(JSON.stringify({...next,status:previous.status,updatedAt:previous.updatedAt})!==JSON.stringify(previous)||next.status!=='Enviado')throw problem('Solo puedes enviar tu papelería.',403);
+  if(JSON.stringify({...next,status:previous.status,updatedAt:previous.updatedAt})!==JSON.stringify(previous)||!['Enviado','Pendiente'].includes(next.status)||previous.status==='Completada')throw problem('Solo puedes enviar o corregir tu papelería pendiente.',403);
  }
  if(['paperwork','applications','materials'].includes(bucket))throw problem('Esta operación requiere Gerencia.',403);
 }

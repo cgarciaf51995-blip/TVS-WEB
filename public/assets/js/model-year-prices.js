@@ -75,3 +75,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* User profile editor and server-confirmed portal selection. */
 (function(){if(typeof document==='undefined'||!document.head)return;const script=document.createElement('script');script.src='/assets/js/portal-access.js?v=20261202';script.defer=true;document.head.append(script);})();
+
+/* Paperwork corrections and deferred authenticated portal restoration. */
+(function(){if(typeof document==='undefined'||!document.head)return;const script=document.createElement('script');script.src='/assets/js/paperwork.js?v=20261202-1';script.defer=true;document.head.append(script);})();
