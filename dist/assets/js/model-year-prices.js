@@ -72,3 +72,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   return originalExport.call(this,button);
  };
 })();
+
+/* User profile editor and server-confirmed portal selection. */
+(function(){if(typeof document==='undefined'||!document.head)return;const script=document.createElement('script');script.src='/assets/js/portal-access.js?v=20261202';script.defer=true;document.head.append(script);})();
