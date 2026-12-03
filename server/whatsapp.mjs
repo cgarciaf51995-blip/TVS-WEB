@@ -1,44 +1,50 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 const runtimeRequire=createRequire(new URL('../whatsapp-runtime/package.json',import.meta.url));
-const {default:makeWASocket,initAuthCreds,BufferJSON,proto,normalizeMessageContent,DisconnectReason}=await import(runtimeRequire.resolve('@whiskeysockets/baileys'));
+const {default:makeWASocket,initAuthCreds,BufferJSON,proto,normalizeMessageContent,DisconnectReason,fetchLatestWaWebVersion}=await import(runtimeRequire.resolve('@whiskeysockets/baileys'));
 const {default:QRCode}=await import(runtimeRequire.resolve('qrcode'));
 const {default:pino}=await import(runtimeRequire.resolve('pino'));
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const fault=(message,status=400)=>Object.assign(Error(message),{status});
 export const isManager=u=>['admin','gerencia'].includes(u?.role);
+export const canReconnect=u=>['admin','gerencia','vendedor'].includes(u?.role);
 export const canRead=(u,t)=>!!u&&['admin','gerencia','vendedor'].includes(u.role);
 export function phone(value){const p=String(value||'').replace(/\D/g,'');return p.length===8?'502'+p:p;}
 export function directJid(jid){return /^\d{8,15}@s\.whatsapp\.net$/.test(jid||'');}
 export function textMessage(message){const m=normalizeMessageContent(message);return String(m?.conversation||m?.extendedTextMessage?.text||m?.imageMessage?.caption||m?.videoMessage?.caption||(m?'[Archivo o mensaje no textual: consultar en el teléfono]':'')).slice(0,12000);}
 const serialize=v=>JSON.parse(JSON.stringify(v,BufferJSON.replacer));
 const restore=v=>JSON.parse(JSON.stringify(v),BufferJSON.reviver);
-export function createWhatsApp({db,seal,unseal,transaction,linkLead,env=process.env,makeSocket=makeWASocket,qrImage=q=>QRCode.toDataURL(q,{width:280,margin:2})}){
+export function createWhatsApp({db,seal,unseal,transaction,linkLead,env=process.env,makeSocket=makeWASocket,qrImage=q=>QRCode.toDataURL(q,{width:320,margin:4}),resolveVersion=makeSocket===makeWASocket?()=>fetchLatestWaWebVersion({signal:AbortSignal.timeout(10000)}):async()=>null,connectTimeoutMs=45000}){
  let socket=null,starting=null,qr=null,qrUntil=0,phase='disconnected',note='',timer,heartbeat,stopped=false,generation=0;
+ let watchdog,connectingAt=0,retries=0;
  const runtime=randomUUID(),rate=new Map();let events=Promise.resolve(),authWrites=Promise.resolve();
  const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));};
  const authGet=async key=>{const r=(await db.query('SELECT encrypted_payload FROM crm.wa_auth WHERE key=$1',[key])).rows[0];return r?restore(await unseal('wa-auth',key,r.encrypted_payload)):undefined;};
  const authSet=async(key,value)=>{await db.query('INSERT INTO crm.wa_auth(key,encrypted_payload) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET encrypted_payload=EXCLUDED.encrypted_payload',[key,await seal('wa-auth',key,serialize(value))]);};
  function enqueueAuth(fn){const work=authWrites.then(fn);authWrites=work.catch(()=>{note='No se pudo guardar la sesión. Reconectá desde administración.';phase='error';socket?.end(Error('auth storage failed'));});return work;}
- function dispose(){clearTimeout(timer);clearInterval(heartbeat);qr=null;qrUntil=0;const old=socket;socket=null;old?.end(Error('CRM connection stopped'));}
+ function dispose(){clearTimeout(watchdog);clearTimeout(timer);clearInterval(heartbeat);qr=null;qrUntil=0;const old=socket;socket=null;old?.end(Error('CRM connection stopped'));}
  async function start(){
   if(starting)return starting;if(socket&&['connecting','qr','connected'].includes(phase))return;
   starting=(async()=>{
-   stopped=false;const gen=++generation;phase='connecting';note='';
+   stopped=false;const gen=++generation;phase='connecting';connectingAt=Date.now();note='Estableciendo conexión con WhatsApp…';
    const lease=await db.query("UPDATE crm.wa_runtime SET lease_owner=$1,lease_until=now()+interval '60 seconds' WHERE id=1 AND (lease_owner=$1 OR lease_until IS NULL OR lease_until<now()) RETURNING id",[runtime]);
    if(!lease.rows.length)throw fault('Otra instancia está usando la conexión. Esperá un minuto.',409);
    clearInterval(heartbeat);heartbeat=setInterval(async()=>{try{const r=await db.query("UPDATE crm.wa_runtime SET lease_until=now()+interval '60 seconds' WHERE id=1 AND lease_owner=$1 RETURNING id",[runtime]);if(!r.rows.length)throw Error();}catch{++generation;dispose();phase='error';note='Conexión detenida para proteger la sesión. Volvé a conectar.';}},15000);heartbeat.unref();
    await authWrites;const creds=await authGet('creds')||initAuthCreds();if(stopped||gen!==generation)return;
    const keys={get:async(type,ids)=>{await authWrites;const out={};for(const id of ids){let v=await authGet('key:'+type+':'+id);if(type==='app-state-sync-key'&&v)v=proto.Message.AppStateSyncKeyData.fromObject(v);out[id]=v;}return out;},set:data=>enqueueAuth(()=>transaction(async c=>{for(const [type,items] of Object.entries(data))for(const [id,value] of Object.entries(items)){const key='key:'+type+':'+id;if(value===null)await c.query('DELETE FROM crm.wa_auth WHERE key=$1',[key]);else await c.query('INSERT INTO crm.wa_auth(key,encrypted_payload) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET encrypted_payload=EXCLUDED.encrypted_payload',[key,await seal('wa-auth',key,serialize(value))]);}}))};
-   const sock=makeSocket({auth:{creds,keys},logger:pino({level:'silent'}),markOnlineOnConnect:false,syncFullHistory:false,getMessage:async key=>{const r=(await db.query('SELECT id,encrypted_payload FROM crm.wa_messages WHERE id=$1',['out:'+key.id])).rows[0];if(r){const p=await unseal('wa-message',r.id,r.encrypted_payload);return {conversation:p.text};}return undefined;},shouldIgnoreJid:jid=>!directJid(jid)&&!/^\d+@lid$/.test(jid)});socket=sock;
+   const versionInfo=!creds.registered?await resolveVersion().catch(()=>null):null;
+   if(stopped||gen!==generation)return;
+   const version=versionInfo?.isLatest&&Array.isArray(versionInfo.version)&&versionInfo.version.length===3&&versionInfo.version.every(n=>Number.isSafeInteger(n)&&n>0)?versionInfo.version:undefined;
+   const sock=makeSocket({...(version?{version}:{}),connectTimeoutMs:20000,auth:{creds,keys},logger:pino({level:'silent'}),markOnlineOnConnect:false,syncFullHistory:false,getMessage:async key=>{const r=(await db.query('SELECT id,encrypted_payload FROM crm.wa_messages WHERE id=$1',['out:'+key.id])).rows[0];if(r){const p=await unseal('wa-message',r.id,r.encrypted_payload);return {conversation:p.text};}return undefined;},shouldIgnoreJid:jid=>!directJid(jid)&&!/^\d+@lid$/.test(jid)});socket=sock;
+   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(gen!==generation||phase!=='connecting')return;++generation;dispose();phase='error';note='WhatsApp no respondió a tiempo. Pulsá Conectar / mostrar QR para intentar nuevamente.';},connectTimeoutMs);watchdog.unref();
    sock.ev.on('creds.update',()=>{if(gen===generation)void enqueueAuth(()=>authSet('creds',creds));});
    sock.ev.on('connection.update',u=>{if(gen!==generation)return;
-    if(u.qr){qr=u.qr;qrUntil=Date.now()+55000;phase='qr';}
-    if(u.connection==='open'){qr=null;phase='connected';note='';void enqueueAuth(()=>authSet('enabled',true));}
-    if(u.connection==='close'){qr=null;socket=null;clearInterval(heartbeat);const code=u.lastDisconnect?.error?.output?.statusCode;
+    if(u.qr){clearTimeout(watchdog);qr=u.qr;qrUntil=Date.now()+55000;phase='qr';note='Escaneá el QR desde Dispositivos vinculados en WhatsApp.';retries=0;}
+    if(u.connection==='open'){clearTimeout(watchdog);qr=null;phase='connected';note='';retries=0;void enqueueAuth(()=>authSet('enabled',true));}
+    if(u.connection==='close'){clearTimeout(watchdog);qr=null;socket=null;clearInterval(heartbeat);const code=u.lastDisconnect?.error?.output?.statusCode;
      phase=code===DisconnectReason.loggedOut?'logged_out':'disconnected';
      if(code===DisconnectReason.loggedOut){note='WhatsApp cerró la sesión. Desvinculá y conectá nuevamente.';void enqueueAuth(()=>authSet('enabled',false));}
-     else if(!stopped){clearTimeout(timer);timer=setTimeout(()=>{void start().catch(()=>{phase='error';note='No se pudo reconectar. Intentá desde administración.';});},5000);timer.unref();}
+     else if(!stopped&&retries++<3){note='Reconectando con WhatsApp'+(Number.isInteger(code)?' (código '+code+')':'')+'…';clearTimeout(timer);timer=setTimeout(()=>{void start().catch(()=>{phase='error';note='No se pudo reconectar. Pulsá Conectar / mostrar QR.';});},5000);timer.unref();}else if(!stopped){phase='error';note='No se pudo conectar con WhatsApp'+(Number.isInteger(code)?' (código '+code+')':'')+'. Pulsá Conectar / mostrar QR para reintentar.';}
     }
    });
    sock.ev.on('messages.upsert',batch=>{if(gen!==generation||batch.type!=='notify')return;events=events.then(async()=>{for(const m of batch.messages||[]){if(gen!==generation||stopped)return;await ingest(m,sock);}}).catch(()=>{note='No se pudo guardar un mensaje. Revisá la conexión a la base de datos.';console.error('WHATSAPP_MESSAGE_STORAGE_FAILED');});});
@@ -69,9 +75,9 @@ export function createWhatsApp({db,seal,unseal,transaction,linkLead,env=process.
   if(!path.startsWith('/api/zip/whatsapp/'))return false;
   if(!u||!['admin','gerencia','vendedor'].includes(u.role))throw fault('Acceso no permitido.',403);
   const route=path.slice('/api/zip/whatsapp/'.length),method=req.method;
-  if(route==='status'&&method==='GET'){json(res,200,{phase,note,manager:isManager(u),canClaim:u.role==='vendedor',number:phase==='connected'?String(socket?.user?.id||'').split(':')[0].split('@')[0]:null});return true;}
-  if(['connect','disconnect','qr','assign','unlink'].includes(route)&&!isManager(u))throw fault('Esta acción requiere Administración o Gerencia.',403);
-  if(route==='connect'&&method==='POST'){await start();json(res,200,{phase});return true;}
+  if(route==='status'&&method==='GET'){json(res,200,{phase,note,manager:isManager(u),canReconnect:canReconnect(u),canClaim:u.role==='vendedor',number:phase==='connected'?String(socket?.user?.id||'').split(':')[0].split('@')[0]:null});return true;}
+  if(['disconnect','assign','unlink'].includes(route)&&!isManager(u))throw fault('Esta acción requiere Administración o Gerencia.',403);
+  if(route==='connect'&&method==='POST'){if(phase==='logged_out'){await disconnect();await db.query('DELETE FROM crm.wa_auth');}else if(socket&&phase==='connecting'&&Date.now()-connectingAt>connectTimeoutMs){++generation;dispose();phase='error';}retries=0;clearTimeout(timer);await start();json(res,200,{phase});return true;}
   if(route==='disconnect'&&method==='POST'){await disconnect();json(res,200,{phase});return true;}
   if(route==='unlink'&&method==='POST'){if(socket&&phase==='connected'){try{await socket.logout();}catch{throw fault('No se pudo cerrar la vinculación. Desconectala desde Dispositivos vinculados en el teléfono.',503);}}await disconnect();await db.query('DELETE FROM crm.wa_auth');json(res,200,{phase});return true;}
   if(route==='qr'&&method==='GET'){json(res,200,{image:qr&&qrUntil>Date.now()?await qrImage(qr):null,expiresAt:qrUntil,phase});return true;}

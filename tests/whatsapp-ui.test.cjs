@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('seller Inbox displays a scannable QR and reconnect button, without management controls',async()=>{
+ const elements=new Map(),buttons=['connect','disconnect','unlink'].map(op=>({dataset:{op},disabled:false}));
+ const node=()=>({hidden:false,textContent:'',value:'',disabled:false,style:{},replaceChildren(){},append(){},removeAttribute(k){delete this[k];},setAttribute(){}});
+ const root={classList:{add(){}},innerHTML:'',querySelector(s){if(!elements.has(s))elements.set(s,node());return elements.get(s);},querySelectorAll(){return buttons;}};
+ const status={phase:'qr',manager:false,canReconnect:true,canClaim:true};
+ const context={window:null,document:{readyState:'loading',getElementById(){return null;},addEventListener(){},createElement:node},fetch:async url=>({ok:true,json:async()=>url.includes('/status')?status:url.includes('/qr')?{image:'data:image/png;base64,TEST'}:url.includes('/users')?{users:[]}:{threads:[]}}),setInterval(){},clearInterval(){},addEventListener(){},console};context.window=context;
+ vm.createContext(context);vm.runInContext(fs.readFileSync('public/assets/js/whatsapp-inbox.js','utf8').replace('function init(){','window.testMount=mount;function init(){'),context);
+ context.testMount(root,false);await new Promise(r=>setImmediate(r));
+ assert.equal(elements.get('.wa-connect').hidden,false);assert.equal(elements.get('.wa-manager-actions').hidden,true);assert.equal(elements.get('.wa-qr').hidden,false);assert.equal(elements.get('.wa-qr img').src,'data:image/png;base64,TEST');
+ status.phase='connected';elements.get('.wa-refresh').onclick();await new Promise(r=>setImmediate(r));assert.equal(elements.get('.wa-connect').hidden,true);assert.equal(elements.get('.wa-qr').hidden,true);assert.equal(elements.get('.wa-qr img').src,undefined);
+});
+test('seller CRM never persists settings or navigates into their view',()=>{
+ const html=fs.readFileSync('public/moto-crm.html','utf8'),calls=[];
+ const context={crmCanManageSettings:()=>false,TVSBackend:{set:(k,v)=>calls.push(k)},crmKey:k=>k,leads:[],settings:{},stages:[],JSON};vm.createContext(context);
+ vm.runInContext(html.match(/function persist\(\)\{[^\n]+/)[0],context);context.persist();assert.deepEqual(calls,['motoKommoLeads','motoKommoStages']);
+ vm.runInContext(html.match(/function setView\(id\)\{[^\n]+/)[0],context);assert.doesNotThrow(()=>context.setView('settings'));
+ assert.match(html,/if\(!crmCanManageSettings\(\)\)\{document.querySelector\('\[data-view="settings"\]'\).style.display='none'/);
+ assert.match(html,/function renderSettings\(\)\{if\(!crmCanManageSettings\(\)\)return;/);
+});

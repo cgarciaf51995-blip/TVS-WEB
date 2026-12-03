@@ -100,7 +100,7 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
  async function state(u){
   const values={},versions={};
   const settings=await db.query('SELECT key,value,version FROM crm.zip_settings');
-  for(const r of settings.rows){let k=r.key;if(k.startsWith('user:')){if(!u||!k.startsWith('user:'+u.id+':'))continue;k=k.slice(('user:'+u.id+':').length);}else if(privateKeys.has(k)&&!manager(u))continue;else if(!publicKeys.has(k)&&!stageKeys.has(k)&&!privateKeys.has(k))continue;values[k]=r.value;versions[k]=Number(r.version);}
+  for(const r of settings.rows){let k=r.key;if(k.startsWith('user:')){if(!manager(u)||!k.startsWith('user:'+u.id+':'))continue;k=k.slice(('user:'+u.id+':').length);}else if(privateKeys.has(k)&&!manager(u))continue;else if(!publicKeys.has(k)&&!stageKeys.has(k)&&!privateKeys.has(k))continue;values[k]=r.value;versions[k]=Number(r.version);}
   if(u){
    for(const k of Object.values(canonical))values[k]='[]';
    const {rows}=await db.query('SELECT bucket,record_id,owner_id,encrypted_payload,version,EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id AND bucket=\'leads\') AS shared_whatsapp FROM crm.zip_records WHERE deleted_at IS NULL AND ($1::boolean OR owner_id=$2 OR bucket=\'materials\' OR ($3::boolean AND bucket=\'leads\' AND EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id)) OR (bucket=\'requests\' AND owner_id IS NULL)) ORDER BY created_at DESC',[!!manager(u),u.id,u.role==='vendedor']);
@@ -114,7 +114,7 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   return {values,versions,user:u,project:'wvhzqukukzzwoevbgare'};
  }
  async function updateSetting(c,u,input){const {key:k,version}=input;let value=input.value;if(typeof value!=='string'||value.length>9*1024*1024)throw problem('Configuración inválida.');
-  let stored=k;if(personalKeys.has(k))stored='user:'+u.id+':'+k;else if(stageKeys.has(k)){if(!manager(u)&&u.role!=='vendedor')throw problem('No tienes permiso para editar las etapas.',403);}else if((publicKeys.has(k)||privateKeys.has(k))&&manager(u)){}else throw problem('No tienes permiso para cambiar esta configuración.',403);
+  let stored=k;if(personalKeys.has(k)){if(!manager(u))throw problem('Solo Administración o Gerencia puede cambiar los ajustes.',403);stored='user:'+u.id+':'+k;}else if(stageKeys.has(k)){if(!manager(u)&&u.role!=='vendedor')throw problem('No tienes permiso para editar las etapas.',403);}else if((publicKeys.has(k)||privateKeys.has(k))&&manager(u)){}else throw problem('No tienes permiso para cambiar esta configuración.',403);
   if(stageKeys.has(k)){
    let rows;try{rows=JSON.parse(value)}catch{throw problem('Etapas inválidas.')}
    if(!Array.isArray(rows)||rows.length<1||rows.length>50||rows.some(r=>!Array.isArray(r)||!/^[A-Z0-9_]{1,100}$/.test(r[0]||'')||typeof r[1]!=='string'||!r[1].trim()||r[1].length>100||/[<>]/.test(r[1])||!/^#[a-f0-9]{6}$/i.test(r[2]||'')))throw problem('Revisa nombre, código y color de las etapas.');
