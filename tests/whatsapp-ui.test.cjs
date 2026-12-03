@@ -18,3 +18,5 @@ test('seller CRM never persists settings or navigates into their view',()=>{
  assert.match(html,/if\(!crmCanManageSettings\(\)\)\{document.querySelector\('\[data-view="settings"\]'\).style.display='none'/);
  assert.match(html,/function renderSettings\(\)\{if\(!crmCanManageSettings\(\)\)return;/);
 });
+
+test('settings UI permits only the admin account, even when switching portals',()=>{const html=fs.readFileSync('public/moto-crm.html','utf8'),expr=html.match(/const crmCanManageSettings=([^;]+);/)[1];for(const [user,expected] of [[{role:'admin'},true],[{role:'gerencia'},false],[{role:'vendedor'},false],[{role:'admin',accountRole:'gerencia'},false],[{role:'vendedor',accountRole:'admin'},true]]){assert.equal(vm.runInNewContext('('+expr+')()',{TVSBackend:{user}}),expected);}});

@@ -19,7 +19,7 @@ const crmBrand='tvs';
 const crmCompany='TVS';
 const crmPrimary='#0C3688';
 const crmOnPrimary='#FFFFFF';
-const crmCanManageSettings=()=>['admin','gerencia'].includes(TVSBackend.user?.role);
+const crmCanManageSettings=()=>(TVSBackend.user?.accountRole||TVSBackend.user?.role)==='admin';
 const crmKey=key=>`${crmBrand}_${key}`;
 function crmRead(key,fallback){try{const v=JSON.parse(TVSBackend.get(crmKey(key))||'null');return v??fallback}catch{return fallback}}
 const crmEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

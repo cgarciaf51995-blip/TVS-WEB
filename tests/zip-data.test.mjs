@@ -6,14 +6,14 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import {createZipDataAPI,recordVisible,validateOwnerEdit,splitIntegrationSettings} from '../server/zip-data-api.mjs';
+import {createZipDataAPI,canManageCRMSettings,recordVisible,validateOwnerEdit,splitIntegrationSettings} from '../server/zip-data-api.mjs';
 const owner={id:'11111111-1111-4111-a111-111111111111',username:'prueba',name:'Prueba',role:'freelance'};
 const other={id:'22222222-2222-4222-a222-222222222222',username:'otro',name:'Otro',role:'freelance'};
 const admin={id:'33333333-3333-4333-a333-333333333333',username:'admin',name:'Admin',role:'admin'};
-const tokens={a:'a'.repeat(64),b:'b'.repeat(64),c:'c'.repeat(64),d:'d'.repeat(64),e:'e'.repeat(64)};
+const tokens={a:'a'.repeat(64),b:'b'.repeat(64),c:'c'.repeat(64),d:'d'.repeat(64),e:'e'.repeat(64),f:'f'.repeat(64),g:'1'.repeat(64)};
 const hash=x=>createHash('sha256').update(x).digest('hex');
 function database(){
- const linked=new Set(),records=new Map(),files=new Map(),settings=new Map(),users=new Map([[hash(tokens.a),owner],[hash(tokens.b),other],[hash(tokens.c),admin],[hash(tokens.d),{...owner,role:'vendedor'}],[hash(tokens.e),{...other,role:'vendedor'}]]);
+ const linked=new Set(),records=new Map(),files=new Map(),settings=new Map(),users=new Map([[hash(tokens.a),owner],[hash(tokens.b),other],[hash(tokens.c),admin],[hash(tokens.d),{...owner,role:'vendedor'}],[hash(tokens.e),{...other,role:'vendedor'}],[hash(tokens.f),{...other,role:'gerencia'}],[hash(tokens.g),{...admin,portal_role:'vendedor'}]]);
  const query=async(sql,v=[])=>{
   const result=rows=>({rows,rowCount:rows.length});
   if(/^(BEGIN|COMMIT|ROLLBACK)$/.test(sql)||sql.startsWith('SELECT pg_advisory'))return result([]);
@@ -77,3 +77,10 @@ test('shared WhatsApp leads appear and can move stages for the internal team onl
  });
 
 test('sellers cannot read or change CRM settings, even by direct API call',async t=>{const {db,request}=await fixture(t);const r=await request('save',{method:'POST',token:tokens.d,data:{kind:'setting',key:'tvs_motoKommoSettings',value:'{"name":"forged"}',version:0}});assert.equal(r.status,403);db.settings.set('user:'+owner.id+':tvs_motoKommoSettings',{key:'user:'+owner.id+':tvs_motoKommoSettings',value:'{"configuredSecrets":{"openaiApiKey":true}}',version:1});const s=await request('state',{token:tokens.d});assert.equal(s.data.values.tvs_motoKommoSettings,undefined);});
+
+test('only admin accounts access settings, including admins using their seller portal',async t=>{
+ assert.equal(canManageCRMSettings({role:'gerencia'}),false);assert.equal(canManageCRMSettings({role:'admin',accountRole:'gerencia'}),false);assert.equal(canManageCRMSettings({role:'vendedor',accountRole:'admin'}),true);
+ const {db,request}=await fixture(t);db.settings.set('user:'+other.id+':tvs_motoKommoSettings',{key:'user:'+other.id+':tvs_motoKommoSettings',value:'{"name":"manager-private"}',version:1});
+ const denied=await request('save',{method:'POST',token:tokens.f,data:{kind:'setting',key:'tvs_motoKommoSettings',value:'{"name":"forged"}',version:0}});assert.equal(denied.status,403);assert.equal((await request('state',{token:tokens.f})).data.values.tvs_motoKommoSettings,undefined);
+ const allowed=await request('save',{method:'POST',token:tokens.g,data:{kind:'setting',key:'tvs_motoKommoSettings',value:'{"name":"Admin CRM"}',version:0}});assert.equal(allowed.status,200);assert.equal(JSON.parse((await request('state',{token:tokens.g})).data.values.tvs_motoKommoSettings).name,'Admin CRM');
+});
