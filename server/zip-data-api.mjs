@@ -41,6 +41,12 @@ const rowId=p=>cleanId(p.id??p.code??p.username);
 const uuid=x=>{if(/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(x))return x;const h=digest('tvs-zip-user:'+x);return `${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`;};
 const safePayload=p=>{if(!p||typeof p!=='object'||Array.isArray(p))throw problem('Registro inválido.');const r={...p};delete r.password;delete r.password_hash;delete r.secret_hash;return r;};
 const text=(v,max=200)=>String(v??'').trim().slice(0,max);
+export async function leadMessagePreviews(db,unseal,leadIds){
+ const previews=new Map();if(!leadIds.length)return previews;
+ const {rows}=await db.query("SELECT DISTINCT ON(w.lead_id) w.lead_id,m.id,m.encrypted_payload,m.created_at FROM crm.wa_threads w JOIN crm.wa_messages m ON m.thread_id=w.id WHERE w.lead_id=ANY($1::text[]) AND m.direction='in' ORDER BY w.lead_id,m.created_at DESC,m.id DESC",[leadIds]);
+ for(const r of rows){const p=await unseal('wa-message',r.id,r.encrypted_payload);previews.set(r.lead_id,{text:p.deletedAt?'Mensaje eliminado por Administración':String(p.text||'').slice(0,500),at:r.created_at});}
+ return previews;
+}
 export function recordVisible(bucket,row,user){return !!user&&(manager(user)||(user.role==='vendedor'&&bucket==='leads'&&row.shared_whatsapp===true)||row.owner_id===user.id||bucket==='materials'||(bucket==='requests'&&row.owner_id===null&&row.payload.allFreelancers===true));}
 export function validateOwnerEdit(bucket,previous,next,user){
  if(bucket==='leads'&&previous&&!canManageCRMSettings(user)){const before=Array.isArray(previous.messages)?previous.messages:[],after=Array.isArray(next.messages)?next.messages:[];if(after.length<before.length||before.some((message,i)=>JSON.stringify(message)!==JSON.stringify(after[i])))throw problem('Solo Administración puede eliminar o cambiar mensajes existentes.',403);}
@@ -106,7 +112,9 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   if(u){
    for(const k of Object.values(canonical))values[k]='[]';
    const {rows}=await db.query('SELECT bucket,record_id,owner_id,encrypted_payload,version,EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id AND bucket=\'leads\') AS shared_whatsapp FROM crm.zip_records WHERE deleted_at IS NULL AND ($1::boolean OR owner_id=$2 OR bucket=\'materials\' OR ($3::boolean AND bucket=\'leads\' AND EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id)) OR (bucket=\'requests\' AND owner_id IS NULL)) ORDER BY created_at DESC',[!!manager(u),u.id,u.role==='vendedor']);
-   const grouped={};for(const r of rows){const payload=await unseal(r.bucket,r.record_id,r.encrypted_payload);if(!recordVisible(r.bucket,{...r,payload},u))continue;(grouped[r.bucket]??=[]).push(payload);versions[r.bucket+':'+r.record_id]=Number(r.version);}
+   const visible=[];for(const r of rows){const payload=await unseal(r.bucket,r.record_id,r.encrypted_payload);if(recordVisible(r.bucket,{...r,payload},u))visible.push({...r,payload});}
+   const previews=await leadMessagePreviews(db,unseal,visible.filter(r=>r.bucket==='leads'&&r.shared_whatsapp).map(r=>r.record_id));
+   const grouped={};for(const r of visible){const payload=r.payload;if(r.bucket==='leads'){delete payload.whatsappPreview;const preview=previews.get(r.record_id);if(preview)payload.whatsappPreview=preview;}(grouped[r.bucket]??=[]).push(payload);versions[r.bucket+':'+r.record_id]=Number(r.version);}
    for(const [bucket,rows] of Object.entries(grouped))if(canonical[bucket])values[canonical[bucket]]=JSON.stringify(rows);
    if(u.role==='admin'){
     const {rows}=await db.query('SELECT id,username,name,role,active,updated_at,portal_roles FROM crm.users ORDER BY created_at');values.tvsPortalUsers=JSON.stringify(rows.map(r=>({id:r.id,username:r.username,name:r.name,role:r.role,portalRoles:assignedPortals(r),blocked:!r.active})));for(const r of rows)versions['users:'+r.id]=new Date(r.updated_at).getTime();

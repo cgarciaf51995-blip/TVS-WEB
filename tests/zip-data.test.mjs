@@ -24,6 +24,7 @@ function database(){
   if(sql.startsWith('INSERT INTO crm.zip_settings')){const r={key:v[0],value:v[1],version:(settings.get(v[0])?.version||0)+1};settings.set(v[0],r);return result([r]);}
   if(sql.startsWith('SELECT id,username,name,role,active,updated_at'))return result([]);
   if(sql.startsWith('SELECT 1 FROM crm.wa_threads WHERE lead_id='))return result(linked.has(v[0])?[{one:1}]:[]);
+  if(sql.startsWith('SELECT DISTINCT ON(w.lead_id)'))return result([]);
   if(sql.startsWith('SELECT bucket,record_id'))return result([...records.values()].filter(r=>!r.deleted_at&&(v[0]||r.owner_id===v[1]||(v[2]&&r.bucket==='leads'&&linked.has(r.record_id))||r.bucket==='materials'||(r.bucket==='requests'&&r.owner_id===null))).map(r=>({...r,shared_whatsapp:linked.has(r.record_id)})));
   if(sql.startsWith('SELECT * FROM crm.zip_records')){const r=records.get(v[0]+':'+v[1]);return result(r?[r]:[]);}
   if(sql.startsWith('INSERT INTO crm.zip_records')){
