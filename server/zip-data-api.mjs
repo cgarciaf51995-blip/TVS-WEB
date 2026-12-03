@@ -47,7 +47,17 @@ export async function leadMessagePreviews(db,unseal,leadIds){
  for(const r of rows){const p=await unseal('wa-message',r.id,r.encrypted_payload);previews.set(r.lead_id,{text:p.deletedAt?'Mensaje eliminado por Administración':String(p.text||'').slice(0,500),at:r.created_at});}
  return previews;
 }
-export function recordVisible(bucket,row,user){return !!user&&(manager(user)||(user.role==='vendedor'&&bucket==='leads'&&row.shared_whatsapp===true)||row.owner_id===user.id||bucket==='materials'||(bucket==='requests'&&row.owner_id===null&&row.payload.allFreelancers===true));}
+export const internalCRM=u=>!!u&&['admin','gerencia','vendedor'].includes(u.role);
+export function leadLifecycle(previous,next,user,now=new Date().toISOString()){
+ if(!internalCRM(user))throw problem('No tienes permiso para gestionar el CRM.',403);
+ const status=next.crmStatus||'active';if(!['active','rejected','deleted'].includes(status))throw problem('Estado de lead inválido.');
+ const reason=status==='rejected'?text(next.rejectionReason,1000):text(previous?.rejectionReason,1000);
+ if(status==='rejected'&&!reason)throw problem('Ingresa el motivo del rechazo.');
+ const p={...next,crmStatus:status,rejectionReason:reason,crmHistory:previous?.crmHistory||[]};delete p.whatsappPreview;
+ if(status!==(previous?.crmStatus||'active'))p.crmHistory=[...p.crmHistory,{status,reason:status==='rejected'?reason:'',by:user.name,username:user.username,at:now}].slice(-100);
+ return p;
+}
+export function recordVisible(bucket,row,user){if(bucket==='leads')return internalCRM(user);return !!user&&(manager(user)||row.owner_id===user.id||bucket==='materials'||(bucket==='requests'&&row.owner_id===null&&row.payload.allFreelancers===true));}
 export function validateOwnerEdit(bucket,previous,next,user){
  if(bucket==='leads'&&previous&&!canManageCRMSettings(user)){const before=Array.isArray(previous.messages)?previous.messages:[],after=Array.isArray(next.messages)?next.messages:[];if(after.length<before.length||before.some((message,i)=>JSON.stringify(message)!==JSON.stringify(after[i])))throw problem('Solo Administración puede eliminar o cambiar mensajes existentes.',403);}
  if(manager(user))return;
@@ -111,10 +121,10 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   for(const r of settings.rows){let k=r.key;if(k.startsWith('user:')){if(!canManageCRMSettings(u)||!k.startsWith('user:'+u.id+':'))continue;k=k.slice(('user:'+u.id+':').length);}else if(privateKeys.has(k)&&!manager(u))continue;else if(!publicKeys.has(k)&&!stageKeys.has(k)&&!privateKeys.has(k))continue;values[k]=r.value;versions[k]=Number(r.version);}
   if(u){
    for(const k of Object.values(canonical))values[k]='[]';
-   const {rows}=await db.query('SELECT bucket,record_id,owner_id,encrypted_payload,version,EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id AND bucket=\'leads\') AS shared_whatsapp FROM crm.zip_records WHERE deleted_at IS NULL AND ($1::boolean OR owner_id=$2 OR bucket=\'materials\' OR ($3::boolean AND bucket=\'leads\' AND EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id)) OR (bucket=\'requests\' AND owner_id IS NULL)) ORDER BY created_at DESC',[!!manager(u),u.id,u.role==='vendedor']);
+   const {rows}=await db.query('SELECT bucket,record_id,owner_id,encrypted_payload,version,deleted_at,EXISTS(SELECT 1 FROM crm.wa_threads w WHERE w.lead_id=record_id AND bucket=\'leads\') AS shared_whatsapp FROM crm.zip_records WHERE (deleted_at IS NULL OR (bucket=\'leads\' AND $3::boolean)) AND ($1::boolean OR owner_id=$2 OR bucket=\'materials\' OR ($3::boolean AND bucket=\'leads\') OR (bucket=\'requests\' AND owner_id IS NULL)) ORDER BY created_at DESC',[!!manager(u),u.id,internalCRM(u)]);
    const visible=[];for(const r of rows){const payload=await unseal(r.bucket,r.record_id,r.encrypted_payload);if(recordVisible(r.bucket,{...r,payload},u))visible.push({...r,payload});}
    const previews=await leadMessagePreviews(db,unseal,visible.filter(r=>r.bucket==='leads'&&r.shared_whatsapp).map(r=>r.record_id));
-   const grouped={};for(const r of visible){const payload=r.payload;if(r.bucket==='leads'){delete payload.whatsappPreview;const preview=previews.get(r.record_id);if(preview)payload.whatsappPreview=preview;}(grouped[r.bucket]??=[]).push(payload);versions[r.bucket+':'+r.record_id]=Number(r.version);}
+   const grouped={};for(const r of visible){const payload=r.payload;if(r.bucket==='leads'){if(r.deleted_at)payload.crmStatus='deleted';delete payload.whatsappPreview;const preview=previews.get(r.record_id);if(preview)payload.whatsappPreview=preview;}(grouped[r.bucket]??=[]).push(payload);versions[r.bucket+':'+r.record_id]=Number(r.version);}
    for(const [bucket,rows] of Object.entries(grouped))if(canonical[bucket])values[canonical[bucket]]=JSON.stringify(rows);
    if(u.role==='admin'){
     const {rows}=await db.query('SELECT id,username,name,role,active,updated_at,portal_roles FROM crm.users ORDER BY created_at');values.tvsPortalUsers=JSON.stringify(rows.map(r=>({id:r.id,username:r.username,name:r.name,role:r.role,portalRoles:assignedPortals(r),blocked:!r.active})));for(const r of rows)versions['users:'+r.id]=new Date(r.updated_at).getTime();
@@ -167,10 +177,11 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   const old=prev?await unseal(bucket,id,prev.encrypted_payload):null;
   if(prev&&!recordVisible(bucket,{...prev,payload:old},u))throw problem('Registro no disponible.',404);
   if(Number(prev?.version||0)!==Number(change.version||0))throw problem('Otra persona actualizó este registro. Recarga antes de guardar.',409);
+  if(change.deleted&&bucket==='leads'&&internalCRM(u)&&old)change={...change,deleted:false,payload:{...old,crmStatus:'deleted'}};
   if(change.deleted){if(bucket==='leads'&&!canManageCRMSettings(u))throw problem('Solo Administración puede eliminar prospectos y sus mensajes.',403);if(!manager(u)&&(!prev||prev.owner_id!==u.id||!['referrals','leads','filemeta'].includes(bucket)))throw problem('No puedes eliminar este registro.',403);const r=await c.query('UPDATE crm.zip_records SET deleted_at=now(),version=version+1,updated_at=now() WHERE bucket=$1 AND record_id=$2 RETURNING version',[bucket,id]);return {id,version:Number(r.rows[0]?.version||0),deleted:true};}
-  let p=safePayload(change.payload);if(old&&prev.shared_whatsapp){p.whatsappThread=old.whatsappThread;p.owner=old.owner;p.ownerUser=old.ownerUser;}if(rowId(p)!==id)throw problem('Identificador de registro inválido.');validateOwnerEdit(bucket,old,p,u);
+  let p=safePayload(change.payload);if(bucket==='leads'){if(old?.whatsappThread)p.whatsappThread=old.whatsappThread;else delete p.whatsappThread;}if(rowId(p)!==id)throw problem('Identificador de registro inválido.');validateOwnerEdit(bucket,old,p,u);
   let owner=prev?.shared_whatsapp?prev.owner_id:(prev?.owner_id??await targetOwner(c,p,u)),secret=prev?.secret_hash||null;
-  if(!manager(u)&&prev&&prev.owner_id!==u.id&&!(u.role==='vendedor'&&bucket==='leads'&&prev.shared_whatsapp)&&!(bucket==='requests'&&old.allFreelancers))throw problem('No puedes cambiar este registro.',403);
+  if(!manager(u)&&prev&&prev.owner_id!==u.id&&!(internalCRM(u)&&bucket==='leads')&&!(bucket==='requests'&&old.allFreelancers))throw problem('No puedes cambiar este registro.',403);
   if(['filemeta','materials'].includes(bucket)){
    const file=(await c.query('SELECT owner_id FROM crm.zip_files WHERE id=$1 AND deleted_at IS NULL',[String(p.fileId||'')])).rows[0];if(!file||(!manager(u)&&file.owner_id!==u.id))throw problem('Primero adjunta un archivo válido.',403);
   }
@@ -179,7 +190,15 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   }
   if(bucket==='referrals'&&!prev&&!manager(u)){p.freelance=u.username;p.freelanceUser=u.username;p.freelanceName=u.name;owner=u.id;}
   if(bucket==='leads'&&!manager(u)&&u.role!=='vendedor')throw problem('No tienes permiso para gestionar el CRM.',403);
-  if(bucket==='leads'&&!manager(u)&&!prev?.shared_whatsapp){owner=u.id;p.owner=u.name;}
+  if(bucket==='leads'){
+   p=leadLifecycle(old,p,u);
+   if(!old||p.ownerUser!==old.ownerUser){
+    if(p.ownerUser){const account=(await c.query("SELECT id,name,username FROM crm.users WHERE username=$1 AND active AND role IN ('admin','gerencia','vendedor')",[text(p.ownerUser,100)])).rows[0];if(!account)throw problem('Selecciona un responsable activo del CRM.');owner=account.id;p.owner=account.name;p.ownerUser=account.username;}
+    else if(!old&&p.ownerUser===undefined){owner=u.id;p.owner=u.name;p.ownerUser=u.username;}
+    else{owner=null;p.owner='Sin asignar';p.ownerUser='';}
+   }else{owner=prev.owner_id;p.owner=old.owner;p.ownerUser=old.ownerUser||'';}
+   if(old&&owner!==prev.owner_id)await c.query('UPDATE crm.wa_threads SET owner_id=$2 WHERE lead_id=$1',[id,owner]);
+  }
   if(bucket==='applications'){
    if(u.role!=='admin'&&change.payload.password)throw problem('Solo Administración puede cambiar las credenciales.',403);
    if(change.payload.password)secret=await hashPassword(change.payload.password);
