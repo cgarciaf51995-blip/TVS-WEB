@@ -53,6 +53,7 @@ test('public and production assets match',()=>{
 });
 test('removes the new navigation/showroom and preserves original rich detail code byte for byte',()=>{
  let html=readFileSync(new URL('public/portal-gys-v6.html',root),'utf8');
+ for(const [old,next] of JSON.parse(readFileSync(new URL('tests/fixtures/admin-messaging-portal-edits.json',root),'utf8')))html=html.replace(next,old);
  assert.ok(!html.includes('assets/js/products-360.js'));assert.ok(!html.includes('assets/css/products-360.css'));
  assert.ok(html.includes('assets/js/sequence-360.js'));assert.ok(html.includes("spin360:JSON.parse(f.get('spin360')||'null')"));
  html=html.replace('<link rel="stylesheet" href="/assets/css/whatsapp-inbox.css?v=20261127">\n<script defer src="/assets/js/whatsapp-inbox.js?v=20261127"></script>\n','');

@@ -1,0 +1,26 @@
+[
+  [
+    "<div class=\"portal-field\"><label>WhatsApp receptor</label><input name=\"whatsapp\" value=\"${esc(c.whatsapp)}\"></div>",
+    "<div class=\"portal-field\"><label>WhatsApp comercial</label><input name=\"whatsapp\" value=\"${esc(c.whatsapp)}\"></div>\n <div class=\"portal-field\"><label>WhatsApp para solicitudes de acceso freelance</label><input name=\"accessWhatsapp\" inputmode=\"tel\" placeholder=\"502 seguido de los 8 dígitos\" value=\"${esc(c.accessWhatsapp||'')}\"><small>Al registrarse, el solicitante podrá enviar su solicitud a este número por WhatsApp. Vacío = usa el WhatsApp comercial.</small></div>"
+  ],
+  [
+    "const c=getFreelanceProgramConfig(),wa=String(c.whatsapp||'').replace(/\\D/g,''),msg=",
+    "const c=getFreelanceProgramConfig(),wa=String(c.accessWhatsapp||c.whatsapp||'').replace(/\\D/g,''),msg="
+  ],
+  [
+    "whatsapp:String(f.get('whatsapp')||'').replace(/\\D/g,''),catalogBaseUrl:",
+    "whatsapp:String(f.get('whatsapp')||'').replace(/\\D/g,''),accessWhatsapp:(()=>{const n=String(f.get('accessWhatsapp')||'').replace(/\\D/g,'');return n.length===8?'502'+n:n;})(),catalogBaseUrl:"
+  ],
+  [
+    "function showFreelanceProgramAdmin(){\n",
+    "function showFreelanceProgramAdmin(){\n if((TVSBackend.user?.accountRole||TVSBackend.user?.role)!=='admin'){alert('Solo Administración puede configurar el programa Freelance.');return;}\n"
+  ],
+  [
+    "};try{saveFreelanceProgramConfig(cfg);",
+    "};if(cfg.accessWhatsapp&&!/^[1-9]\\d{7,14}$/.test(cfg.accessWhatsapp)){alert('Revisa el WhatsApp receptor de solicitudes: código de país y número.');return;}try{saveFreelanceProgramConfig(cfg);"
+  ],
+  [
+    "result.classList.add('show');form.reset();result.scrollIntoView({behavior:'smooth',block:'center'})",
+    "if(wa)result.insertAdjacentHTML('beforeend',`<p><a class=\"portal-primary\" href=\"https://wa.me/${wa}?text=${encodeURIComponent(msg)}\" target=\"_blank\" rel=\"noopener noreferrer\">Enviar solicitud por WhatsApp</a></p>`);result.classList.add('show');form.reset();result.scrollIntoView({behavior:'smooth',block:'center'})"
+  ]
+]

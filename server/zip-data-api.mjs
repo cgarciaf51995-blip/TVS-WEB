@@ -43,6 +43,7 @@ const safePayload=p=>{if(!p||typeof p!=='object'||Array.isArray(p))throw problem
 const text=(v,max=200)=>String(v??'').trim().slice(0,max);
 export function recordVisible(bucket,row,user){return !!user&&(manager(user)||(user.role==='vendedor'&&bucket==='leads'&&row.shared_whatsapp===true)||row.owner_id===user.id||bucket==='materials'||(bucket==='requests'&&row.owner_id===null&&row.payload.allFreelancers===true));}
 export function validateOwnerEdit(bucket,previous,next,user){
+ if(bucket==='leads'&&previous&&!canManageCRMSettings(user)){const before=Array.isArray(previous.messages)?previous.messages:[],after=Array.isArray(next.messages)?next.messages:[];if(after.length<before.length||before.some((message,i)=>JSON.stringify(message)!==JSON.stringify(after[i])))throw problem('Solo Administración puede eliminar o cambiar mensajes existentes.',403);}
  if(manager(user))return;
  if(bucket==='referrals'){
   if(!['Pendiente','En proceso','Contactado'].includes(next.status||'Pendiente'))throw problem('Este estado requiere validación de Gerencia.',403);
@@ -115,7 +116,8 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   return {values,versions,user:u,project:'wvhzqukukzzwoevbgare'};
  }
  async function updateSetting(c,u,input){const {key:k,version}=input;let value=input.value;if(typeof value!=='string'||value.length>9*1024*1024)throw problem('Configuración inválida.');
-  let stored=k;if(personalKeys.has(k)){if(!canManageCRMSettings(u))throw problem('Solo Administración puede acceder a Ajustes.',403);stored='user:'+u.id+':'+k;}else if(stageKeys.has(k)){if(!manager(u)&&u.role!=='vendedor')throw problem('No tienes permiso para editar las etapas.',403);}else if((publicKeys.has(k)||privateKeys.has(k))&&manager(u)){}else throw problem('No tienes permiso para cambiar esta configuración.',403);
+  let stored=k;if(k==='freelanceProgramConfig'){if(!canManageCRMSettings(u))throw problem('Solo Administración puede configurar el programa Freelance.',403);let cfg;try{cfg=JSON.parse(value)}catch{throw problem('Configuración inválida.');}const n=String(cfg.accessWhatsapp||'').replace(/\D/g,'');if(n&&!/^[1-9]\d{7,14}$/.test(n))throw problem('Revisa el WhatsApp receptor de solicitudes freelance.');}
+  if(personalKeys.has(k)){if(!canManageCRMSettings(u))throw problem('Solo Administración puede acceder a Ajustes.',403);stored='user:'+u.id+':'+k;}else if(stageKeys.has(k)){if(!manager(u)&&u.role!=='vendedor')throw problem('No tienes permiso para editar las etapas.',403);}else if((publicKeys.has(k)||privateKeys.has(k))&&manager(u)){}else throw problem('No tienes permiso para cambiar esta configuración.',403);
   if(stageKeys.has(k)){
    let rows;try{rows=JSON.parse(value)}catch{throw problem('Etapas inválidas.')}
    if(!Array.isArray(rows)||rows.length<1||rows.length>50||rows.some(r=>!Array.isArray(r)||!/^[A-Z0-9_]{1,100}$/.test(r[0]||'')||typeof r[1]!=='string'||!r[1].trim()||r[1].length>100||/[<>]/.test(r[1])||!/^#[a-f0-9]{6}$/i.test(r[2]||'')))throw problem('Revisa nombre, código y color de las etapas.');
@@ -157,7 +159,7 @@ export function createZipDataAPI(db,{env=process.env,verifyCaptcha}={}){
   const old=prev?await unseal(bucket,id,prev.encrypted_payload):null;
   if(prev&&!recordVisible(bucket,{...prev,payload:old},u))throw problem('Registro no disponible.',404);
   if(Number(prev?.version||0)!==Number(change.version||0))throw problem('Otra persona actualizó este registro. Recarga antes de guardar.',409);
-  if(change.deleted){if(!manager(u)&&(!prev||prev.owner_id!==u.id||!['referrals','leads','filemeta'].includes(bucket)))throw problem('No puedes eliminar este registro.',403);const r=await c.query('UPDATE crm.zip_records SET deleted_at=now(),version=version+1,updated_at=now() WHERE bucket=$1 AND record_id=$2 RETURNING version',[bucket,id]);return {id,version:Number(r.rows[0]?.version||0),deleted:true};}
+  if(change.deleted){if(bucket==='leads'&&!canManageCRMSettings(u))throw problem('Solo Administración puede eliminar prospectos y sus mensajes.',403);if(!manager(u)&&(!prev||prev.owner_id!==u.id||!['referrals','leads','filemeta'].includes(bucket)))throw problem('No puedes eliminar este registro.',403);const r=await c.query('UPDATE crm.zip_records SET deleted_at=now(),version=version+1,updated_at=now() WHERE bucket=$1 AND record_id=$2 RETURNING version',[bucket,id]);return {id,version:Number(r.rows[0]?.version||0),deleted:true};}
   let p=safePayload(change.payload);if(old&&prev.shared_whatsapp){p.whatsappThread=old.whatsappThread;p.owner=old.owner;p.ownerUser=old.ownerUser;}if(rowId(p)!==id)throw problem('Identificador de registro inválido.');validateOwnerEdit(bucket,old,p,u);
   let owner=prev?.shared_whatsapp?prev.owner_id:(prev?.owner_id??await targetOwner(c,p,u)),secret=prev?.secret_hash||null;
   if(!manager(u)&&prev&&prev.owner_id!==u.id&&!(u.role==='vendedor'&&bucket==='leads'&&prev.shared_whatsapp)&&!(bucket==='requests'&&old.allFreelancers))throw problem('No puedes cambiar este registro.',403);

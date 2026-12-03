@@ -7,6 +7,7 @@ const {default:pino}=await import(runtimeRequire.resolve('pino'));
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const fault=(message,status=400)=>Object.assign(Error(message),{status});
 export const isManager=u=>['admin','gerencia'].includes(u?.role);
+export const canDeleteMessages=u=>(u?.accountRole||u?.role)==='admin';
 export const canReconnect=u=>['admin','gerencia','vendedor'].includes(u?.role);
 export const canRead=(u,t)=>!!u&&['admin','gerencia','vendedor'].includes(u.role);
 export function phone(value){const p=String(value||'').replace(/\D/g,'');return p.length===8?'502'+p:p;}
@@ -75,7 +76,7 @@ export function createWhatsApp({db,seal,unseal,transaction,linkLead,env=process.
   if(!path.startsWith('/api/zip/whatsapp/'))return false;
   if(!u||!['admin','gerencia','vendedor'].includes(u.role))throw fault('Acceso no permitido.',403);
   const route=path.slice('/api/zip/whatsapp/'.length),method=req.method;
-  if(route==='status'&&method==='GET'){json(res,200,{phase,note,manager:isManager(u),canReconnect:canReconnect(u),canClaim:u.role==='vendedor',number:phase==='connected'?String(socket?.user?.id||'').split(':')[0].split('@')[0]:null});return true;}
+  if(route==='status'&&method==='GET'){json(res,200,{phase,note,manager:isManager(u),canReconnect:canReconnect(u),canDeleteMessages:canDeleteMessages(u),canClaim:u.role==='vendedor',number:phase==='connected'?String(socket?.user?.id||'').split(':')[0].split('@')[0]:null});return true;}
   if(['disconnect','assign','unlink'].includes(route)&&!isManager(u))throw fault('Esta acción requiere Administración o Gerencia.',403);
   if(route==='connect'&&method==='POST'){if(phase==='logged_out'){await disconnect();await db.query('DELETE FROM crm.wa_auth');}else if(socket&&phase==='connecting'&&Date.now()-connectingAt>connectTimeoutMs){++generation;dispose();phase='error';}retries=0;clearTimeout(timer);await start();json(res,200,{phase});return true;}
   if(route==='disconnect'&&method==='POST'){await disconnect();json(res,200,{phase});return true;}
@@ -83,7 +84,12 @@ export function createWhatsApp({db,seal,unseal,transaction,linkLead,env=process.
   if(route==='qr'&&method==='GET'){json(res,200,{image:qr&&qrUntil>Date.now()?await qrImage(qr):null,expiresAt:qrUntil,phase});return true;}
   if(route==='users'&&method==='GET'){json(res,200,{users:(await db.query("SELECT id,name,username FROM crm.users WHERE active AND role='vendedor' ORDER BY name")).rows});return true;}
   if(route==='threads'&&method==='GET'){const r=await db.query('SELECT * FROM crm.wa_threads WHERE ($1::boolean OR owner_id=$2) ORDER BY updated_at DESC LIMIT 200',[canRead(u,{}),u.id]);const out=[];for(const t of r.rows)out.push({id:t.id,ownerId:t.owner_id,leadId:t.lead_id,updatedAt:t.updated_at,...await unseal('wa-thread',t.id,t.encrypted_payload)});json(res,200,{threads:out.map(({jid,...t})=>t)});return true;}
-  if(route==='messages'&&method==='GET'){const id=new URL(req.url,'http://localhost').searchParams.get('thread');await thread(id,u);const rows=(await db.query('SELECT * FROM crm.wa_messages WHERE thread_id=$1 ORDER BY created_at DESC,id DESC LIMIT 100',[id])).rows;const out=[];for(const m of rows.reverse())out.push({id:m.id,direction:m.direction,status:m.status,createdAt:m.created_at,...await unseal('wa-message',m.id,m.encrypted_payload)});json(res,200,{messages:out});return true;}
+  if(route==='messages'&&method==='GET'){const id=new URL(req.url,'http://localhost').searchParams.get('thread');await thread(id,u);const rows=(await db.query('SELECT * FROM crm.wa_messages WHERE thread_id=$1 ORDER BY created_at DESC,id DESC LIMIT 100',[id])).rows;const out=[];for(const m of rows.reverse()){const p=await unseal('wa-message',m.id,m.encrypted_payload);out.push({id:m.id,direction:m.direction,status:m.status,createdAt:m.created_at,...p,deleted:!!p.deletedAt,text:p.deletedAt?'Mensaje eliminado por Administración':p.text});}json(res,200,{messages:out});return true;}
+  if(['delete-message','restore-message'].includes(route)&&method==='POST'){
+   if(!canDeleteMessages(u))throw fault('Solo Administración puede eliminar o restaurar mensajes.',403);
+   const id=String(input.id||'');if(!/^(in:[a-f0-9]{64}|out:[a-f0-9-]{36})$/.test(id))throw fault('Mensaje inválido.');
+   await transaction(async c=>{const row=(await c.query('SELECT * FROM crm.wa_messages WHERE id=$1 FOR UPDATE',[id])).rows[0];if(!row)throw fault('Mensaje no disponible.',404);await thread(row.thread_id,u,c);const p=await unseal('wa-message',id,row.encrypted_payload);if(route==='delete-message'){p.deletedAt=p.deletedAt||new Date().toISOString();p.deletedBy=u.username||u.name||u.id;}else{delete p.deletedAt;delete p.deletedBy;}await c.query('UPDATE crm.wa_messages SET encrypted_payload=$2 WHERE id=$1',[id,await seal('wa-message',id,p)]);});json(res,200,{ok:true});return true;
+  }
   if(['assign','claim'].includes(route)&&method==='POST'){
    if(route==='claim'&&u.role!=='vendedor')throw fault('Solo un vendedor puede tomar una conversación.',403);
    await transaction(async c=>{const initial=await thread(input.thread,u,c);await c.query('SELECT id FROM crm.wa_threads WHERE id=$1 FOR UPDATE',[initial.id]);const t=await thread(input.thread,u,c);if(route==='claim'&&t.owner_id&&t.owner_id!==u.id)throw fault('Otro vendedor ya tomó esta conversación. Actualizá la bandeja.',409);const owner=(await c.query("SELECT id,name,username,role FROM crm.users WHERE id=$1 AND active AND role='vendedor'",[route==='claim'?u.id:input.ownerId])).rows[0];if(!owner)throw fault('Elegí un vendedor activo.');const meta=await unseal('wa-thread',t.id,t.encrypted_payload);const lead=await linkLead(c,t,meta,owner);await c.query('UPDATE crm.wa_threads SET owner_id=$2,lead_id=$3 WHERE id=$1',[t.id,owner.id,lead.id]);});json(res,200,{ok:true});return true;

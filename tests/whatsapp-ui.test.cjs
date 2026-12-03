@@ -15,8 +15,10 @@ test('seller CRM never persists settings or navigates into their view',()=>{
  const context={crmCanManageSettings:()=>false,TVSBackend:{set:(k,v)=>calls.push(k)},crmKey:k=>k,leads:[],settings:{},stages:[],JSON};vm.createContext(context);
  vm.runInContext(html.match(/function persist\(\)\{[^\n]+/)[0],context);context.persist();assert.deepEqual(calls,['motoKommoLeads','motoKommoStages']);
  vm.runInContext(html.match(/function setView\(id\)\{[^\n]+/)[0],context);assert.doesNotThrow(()=>context.setView('settings'));
- assert.match(html,/if\(!crmCanManageSettings\(\)\)\{document.querySelector\('\[data-view="settings"\]'\).style.display='none'/);
+ assert.match(html,/if\(!crmCanManageSettings\(\)\)\{document.getElementById\('resetData'\).style.display='none';document.querySelector\('\[data-view="settings"\]'\).style.display='none'/);
  assert.match(html,/function renderSettings\(\)\{if\(!crmCanManageSettings\(\)\)return;/);
 });
 
 test('settings UI permits only the admin account, even when switching portals',()=>{const html=fs.readFileSync('public/moto-crm.html','utf8'),expr=html.match(/const crmCanManageSettings=([^;]+);/)[1];for(const [user,expected] of [[{role:'admin'},true],[{role:'gerencia'},false],[{role:'vendedor'},false],[{role:'admin',accountRole:'gerencia'},false],[{role:'vendedor',accountRole:'admin'},true]]){assert.equal(vm.runInNewContext('('+expr+')()',{TVSBackend:{user}}),expected);}});
+
+test('freelance access requests use their separate receiver and retain the commercial fallback',()=>{const html=fs.readFileSync('public/portal-gys-v6.html','utf8');assert.match(html,/name="accessWhatsapp"/);assert.match(html,/wa=String\(c.accessWhatsapp\|\|c.whatsapp\|\|''\)/);assert.match(html,/n.length===8\?'502'\+n:n/);assert.match(html,/cfg.accessWhatsapp/);assert.match(html,/Solo Administración puede configurar el programa Freelance/);assert.match(html,/window.open\(`https:\/\/wa.me\//);});
