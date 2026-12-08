@@ -1341,8 +1341,12 @@ body.portal-open #portal{z-index:15000!important;inset:0!important;}
 </style>
 <link rel="stylesheet" href="assets/css/model-year-prices.css?v=20261202">
 <script defer src="assets/js/model-year-prices.js?v=20261202-2"></script>
+<link rel="stylesheet" href="/assets/css/customer-experience.css?v=20261208-1">
+<script defer src="/assets/js/welcome.js?v=20261208-1"></script>
+<script defer src="/assets/js/customer-experience.js?v=20261208-1"></script>
 </head>
 <body>
+<div class="tvs-welcome" id="tvsWelcome" role="status" aria-label="San Cristóbal TVS. Cargando catálogo."><div class="tvs-welcome-content"><img src="/assets/tvs-welcome-logo.svg" width="300" height="55" alt="TVS"><span class="tvs-welcome-name">San Cristóbal</span><span class="tvs-welcome-line" aria-hidden="true"></span><span class="tvs-welcome-tagline">TU MOTO IDEAL TE ESPERA</span></div><button type="button" class="tvs-welcome-skip">Entrar al catálogo</button></div>
 <div class="notice-bar proposal-top-notice" aria-label="Aviso importante"><div class="gys-notice-track" id="gysNoticeTrack"><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span><span class="gys-notice-item"><span class="gys-notice-dot">i</span><span>Precios sujetos a cambio sin previo aviso</span></span></div></div>
 <header class="proposal-site-header">
   <div class="wrap proposal-nav">
@@ -1819,6 +1823,7 @@ function render(filter=catalogFilter){
   const price=Number(b.price)||0;
   return `<article class="card catalog-card">
    <button type="button" class="catalog-media ${imageOK?'':'photo-unavailable'}" data-details="${i}" aria-label="Ver detalles de ${catalogEscape(b.name)}">
+    <span class="catalog-labels">${[b.badge,b.promo].filter((value,index,all)=>String(value||'').trim()&&all.findIndex(x=>String(x||'').trim().toLowerCase()===String(value).trim().toLowerCase())===index).map(value=>`<span class="${value===b.promo?'catalog-label-promo':'catalog-label-main'}">${catalogEscape(String(value).trim())}</span>`).join('')}</span>
     <span class="catalog-photo-placeholder"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="14" cy="28" r="9"/><circle cx="50" cy="28" r="9"/><path d="m14 28 12-16 12 16H14l10-11h18l8 11M38 8h7l5 20M22 10h11"/></svg><span>Fotografía por actualizar</span></span>
     ${imageOK?`<img class="bike-img" src="${catalogEscape(src)}" alt="${catalogEscape(b.name)}" loading="lazy" decoding="async" onerror="catalogPhotoFailed(this)">`:''}
    </button>
