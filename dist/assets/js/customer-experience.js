@@ -83,10 +83,10 @@ function mount(){
  panel.querySelector('[data-notify-native]').onclick=async()=>{if(typeof Notification!=='undefined'&&Notification.permission==='default')try{await Notification.requestPermission();}catch{}paint();};
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){toggle(false);button.focus();}});
  window.addEventListener('storage',e=>{if(scope&&(e.key===storageKey()||e.key===storageKey()+':sound')){load();notifyPaint();}});
- window.addEventListener('tvs:state-updated',update);window.addEventListener('focus',()=>void backend.refresh());
+ window.addEventListener('tvs:state-updated',update);window.addEventListener('focus',()=>void backend.refresh().then(update));
  window.TVSNotifications={open:()=>toggle(true),count:unread};
- const portal=document.getElementById('portal');if(portal)new MutationObserver(paint).observe(portal,{attributes:true,attributeFilter:['class']});
- update();interval=setInterval(()=>{paint();const now=Date.now();if(backend.user&&now-lastPoll>=(document.visibilityState==='visible'?4500:20000)){lastPoll=now;void backend.refresh();}},5000);
+ const portal=document.getElementById('portal');if(portal)new MutationObserver(update).observe(portal,{attributes:true,attributeFilter:['class']});
+ update();interval=setInterval(()=>{paint();const now=Date.now();if(backend.user&&now-lastPoll>=(document.visibilityState==='visible'?4500:20000)){lastPoll=now;void backend.refresh().then(update);}},5000);
  window.addEventListener('pagehide',()=>clearInterval(interval),{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

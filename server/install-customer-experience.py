@@ -4,11 +4,10 @@ import hashlib,json,os,shutil,subprocess,time,urllib.request
 
 root=Path('/opt/tvs')
 source=Path(__file__).resolve().parent.parent
-files=['dist/assets/js/customer-experience.js','dist/assets/js/welcome.js','dist/assets/css/customer-experience.css','dist/assets/tvs-welcome-logo.svg','dist/assets/js/supabase-bridge.js','dist/moto-crm.html','dist/portal-gys-v6.html','dist/index.html','index.html']
+files=['dist/assets/js/customer-experience.js','dist/assets/js/welcome.js','dist/assets/css/customer-experience.css','dist/assets/tvs-welcome-logo.svg','dist/moto-crm.html','dist/portal-gys-v6.html','dist/index.html','index.html']
 expected={
  'dist/portal-gys-v6.html':'a6dcbf30d6197c862ea8b7210942f70c1da938aa3a14e1b78ebe1d4e489a06c3',
  'dist/moto-crm.html':'8d4673932f34eda9f4461a0ad07b8ddcf94204c1624f6c6d7904126107fcd94f',
- 'dist/assets/js/supabase-bridge.js':'7e2560a3b720d32b6d2993bd11e143254bfb160704791b9772cbeb27405be346',
  'index.html':'68655adb246230fcf4c8b73efafe33144c6531ac2d066287846b90cb0d4409e3',
  'dist/index.html':'5234adcb2ea5d5c2f73c70761d3282f0610c55d8daf1462ca6df4fe66f983af5',
 }

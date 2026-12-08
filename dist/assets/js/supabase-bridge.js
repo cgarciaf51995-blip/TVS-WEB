@@ -26,7 +26,6 @@
   user=data.user||null;versions={...(data.versions||{})};cache.clear();confirmed.clear();
   for(const [k,v] of Object.entries(data.values||{})){if(keys.has(k)){putCache(k,v);confirmed.set(canonical(k),v);}}
   ready=true;initialSession();
-  window.dispatchEvent(new CustomEvent('tvs:state-updated'));
  }
  async function sendSetting(k,value){
   const result=await api('save',{kind:'setting',key:k,value,version:versions[k]||0});versions[k]=result.version;confirmed.set(k,value);
